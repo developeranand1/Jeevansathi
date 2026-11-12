@@ -21,11 +21,11 @@ export interface ApiResponse<T = any> {
 })
 export class AdminApiService {
   private readonly http = inject(HttpClient);
-  // Dynamic Base API: uses production domain on production or non-localhost hostnames
-  private readonly baseUrl = (
-    environment.production ||
-    (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')
-  ) ? 'https://api.jeevansathimarriage.com/api/v1' : (environment.apiUrl || 'http://localhost:6000/api/v1');
+  // Dynamic Base API: uses Angular proxy (/api/v1) on local dev to forward to port 6000, and production domain on live site
+  private readonly baseUrl = (typeof window !== 'undefined' && 
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname.startsWith('192.168.') || window.location.hostname === ''))
+    ? '/api/v1'
+    : 'https://api.jeevansathimarriage.com/api/v1';
 
   // Signals for token & admin auth state
   readonly token = signal<string | null>(localStorage.getItem('admin_token'));

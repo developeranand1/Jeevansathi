@@ -54,7 +54,8 @@ export class LoginComponent {
 
     this.apiService.post<any>('v1/auth/login', {
       login_id: identifier,
-      password: password || 'Pass@1234'
+      password: password || 'Pass@1234',
+      otp: (this.loginMode() === 'otp' && otp) ? otp : undefined
     }).subscribe({
       next: (res) => {
         this.isLoading.set(false);

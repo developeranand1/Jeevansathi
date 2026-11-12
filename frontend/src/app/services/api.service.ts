@@ -17,11 +17,11 @@ export interface ApiResponse<T> {
 export class ApiService {
   private readonly http = inject(HttpClient);
 
-  // Dynamic Base API: uses production domain on production or non-localhost hostnames
-  private readonly baseUrl = (
-    environment.production ||
-    (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')
-  ) ? 'https://api.jeevansathimarriage.com/api' : (environment.apiUrl || 'http://localhost:6000/api');
+  // Dynamic Base API: uses Angular proxy (/api) on local dev to forward to port 6000, and production domain on live site
+  private readonly baseUrl = (typeof window !== 'undefined' && 
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname.startsWith('192.168.') || window.location.hostname === ''))
+    ? '/api'
+    : 'https://api.jeevansathimarriage.com/api';
 
   // Signals for global loading state and error tracking
   readonly isLoading = signal<boolean>(false);
