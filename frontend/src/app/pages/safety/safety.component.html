@@ -1,0 +1,77 @@
+<div class="page-wrapper bg-sand min-vh-100">
+  
+  <!-- Royal Banner Header -->
+  <section class="page-header-royal py-5 text-center text-white position-relative">
+    <div class="container px-3">
+      <div class="tagline-pill-banner shadow-sm mb-3 d-inline-block">
+        <h2 class="hindi-tagline mb-0">हम रिश्ता नहीं परिवार बनाते हैं।</h2>
+      </div>
+      <h1 class="display-6 fw-bold font-serif mb-2 text-white">Safe Matrimony & Family Guide</h1>
+      <p class="text-white-50 max-w-700 mx-auto fs-6 mb-3">
+        Essential safety tips for brides, grooms, and parents to ensure an honorable, secure, and genuine matrimonial search.
+      </p>
+      <nav aria-label="breadcrumb" class="d-inline-block">
+        <ol class="breadcrumb justify-content-center mb-0 small">
+          <li class="breadcrumb-item"><a routerLink="/" class="text-warning text-decoration-none"><i class="bi bi-house-door-fill me-1"></i>Home</a></li>
+          <li class="breadcrumb-item active text-white-50" aria-current="page">Safety Tips</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <div class="container py-4 px-3" style="max-width: 1080px;">
+    
+    <!-- Top Alert Box -->
+    <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white mb-4 border-start border-maroon border-4">
+      <div class="d-flex align-items-center gap-3">
+        <div class="safety-shield-icon text-maroon flex-shrink-0">
+          <i class="bi bi-shield-shaded display-5"></i>
+        </div>
+        <div>
+          <h4 class="font-serif fw-bold text-dark mb-1 fs-5">Your Safety is Our Top Priority</h4>
+          <p class="text-secondary small mb-0 leading-relaxed">
+            While Jeevansathi Marriage takes extensive measures to moderate profiles, matrimonial alliances require traditional family diligence and common-sense precautions. Follow these safety pillars for a secure experience.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Safety Tips Grid (Mobile-Friendly) -->
+    <div class="row g-3 mb-4">
+      @for (tip of tips; track tip.title) {
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm rounded-4 p-3 bg-white h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="tip-icon-box bg-gold-subtle text-maroon rounded-3 d-flex align-items-center justify-content-center">
+                <i class="bi {{ tip.icon }} fs-4"></i>
+              </div>
+              <span class="badge bg-maroon text-white font-size-xs px-2 py-1">{{ tip.badge }}</span>
+            </div>
+            <h5 class="fw-bold font-serif text-dark mb-2 fs-6">{{ tip.title }}</h5>
+            <p class="text-secondary small mb-0 leading-relaxed">{{ tip.desc }}</p>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Emergency Helpline Strip -->
+    <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-maroon text-white text-center">
+      <div class="row align-items-center g-3">
+        <div class="col-md-8 text-md-start">
+          <h4 class="font-serif fw-bold text-white mb-1 fs-4">Notice Suspicious Activity?</h4>
+          <p class="text-white-50 mb-0 small">
+            Our 24/7 Trust & Safety Team investigates reported profiles within 60 minutes. Toll-Free: 1800-848-2424.
+          </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <a routerLink="/contact" class="btn btn-royal-gold px-4 py-2 fw-semibold text-nowrap">
+            <i class="bi bi-flag-fill me-1"></i> Report Suspicious User
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+

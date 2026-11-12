@@ -1,0 +1,138 @@
+<div class="page-wrapper bg-sand min-vh-100">
+  
+  <!-- Royal Banner Header -->
+  <section class="page-header-royal py-5 text-center text-white position-relative">
+    <div class="container px-3">
+      <div class="tagline-pill-banner shadow-sm mb-3 d-inline-block">
+        <h2 class="hindi-tagline mb-0">हम रिश्ता नहीं परिवार बनाते हैं।</h2>
+      </div>
+      <h1 class="display-6 fw-bold font-serif mb-2 text-white">About Jeevansathi Marriage</h1>
+      <p class="text-white-50 max-w-700 mx-auto fs-6 mb-3">
+        India's trusted matrimonial matchmaking service upholding authentic cultural values, Vedic astrology, and secure family connections.
+      </p>
+      <nav aria-label="breadcrumb" class="d-inline-block">
+        <ol class="breadcrumb justify-content-center mb-0 small">
+          <li class="breadcrumb-item"><a routerLink="/" class="text-warning text-decoration-none"><i class="bi bi-house-door-fill me-1"></i>Home</a></li>
+          <li class="breadcrumb-item active text-white-50" aria-current="page">About Us</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <div class="container py-4 px-3" style="max-width: 1200px;">
+    
+    <!-- Introduction Section -->
+    <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white mb-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge bg-gold text-dark fw-bold px-3 py-2 mb-2">OUR SACRED MISSION</span>
+          <h2 class="font-serif fw-bold text-maroon mb-3 fs-3">Uniting Families with Trust, Dignity & Astrological Harmony</h2>
+          <p class="text-secondary fs-6 leading-relaxed mb-3">
+            Founded with the auspicious motto <strong>"हम रिश्ता नहीं परिवार बनाते हैं।"</strong>, Jeevansathi Marriage (jeevansathimarriage.com) is dedicated to helping genuine brides, grooms, and their respected families find meaningful, lifelong matrimonial alliances.
+          </p>
+          <p class="text-secondary fs-6 leading-relaxed mb-4">
+            Unlike casual dating apps, our platform is built specifically for Indian matrimonial traditions. We blend authentic Vedic Kundli Milan (36-Guna Ashtakoot calculation) with modern identity screening, ensuring that your matrimonial search is honorable, secure, and stress-free.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a routerLink="/register" class="btn btn-maroon px-4 py-2 fw-semibold">
+              <i class="bi bi-person-plus-fill me-2"></i>Join Free Today
+            </a>
+            <a routerLink="/contact" class="btn btn-outline-maroon px-4 py-2 fw-semibold">
+              <i class="bi bi-headset me-2"></i>Talk to Relationship Manager
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="about-hero-card rounded-4 p-4 text-white text-center shadow">
+            <div class="mb-3">
+              <i class="bi bi-gem display-3 text-warning"></i>
+            </div>
+            <h4 class="font-serif fw-bold text-white mb-2">100% ID Verified</h4>
+            <p class="text-white-50 small mb-3">
+              Every profile is backed by Government ID verification, mobile OTP authentication, and family background moderation.
+            </p>
+            <div class="border-top border-warning border-opacity-25 pt-3">
+              <div class="d-flex justify-content-around text-center">
+                <div>
+                  <div class="fw-bold fs-4 text-warning">100%</div>
+                  <div class="text-white-50 font-size-xs">Safety Guaranteed</div>
+                </div>
+                <div>
+                  <div class="fw-bold fs-4 text-warning">36</div>
+                  <div class="text-white-50 font-size-xs">Guna Milan</div>
+                </div>
+                <div>
+                  <div class="fw-bold fs-4 text-warning">7 Days</div>
+                  <div class="text-white-50 font-size-xs">Helpline Support</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Counter Bar -->
+    <div class="row g-3 mb-4">
+      @for (item of stats; track item.label) {
+        <div class="col-6 col-md-3">
+          <div class="card border-0 shadow-sm rounded-4 p-3 bg-white text-center h-100">
+            <div class="stat-icon-circle mx-auto mb-2">
+              <i class="bi {{ item.icon }} text-warning fs-3"></i>
+            </div>
+            <h3 class="fw-bold text-maroon font-serif mb-1 fs-4">{{ item.count }}</h3>
+            <div class="text-muted small fw-medium">{{ item.label }}</div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Our Core Values -->
+    <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white mb-4">
+      <div class="text-center mb-4">
+        <span class="badge bg-gold text-dark fw-bold px-3 py-2 mb-2">WHY FAMILIES CHOOSE US</span>
+        <h2 class="font-serif fw-bold text-maroon fs-3">The Pillars of Jeevansathi Vivah</h2>
+        <p class="text-muted small max-w-600 mx-auto">
+          We combine time-tested Indian matrimonial heritage with modern technology to ensure the highest standard of safety and matchmaking.
+        </p>
+      </div>
+
+      <div class="row g-3">
+        @for (val of values; track val.title) {
+          <div class="col-md-6">
+            <div class="p-3 rounded-3 border bg-light h-100 d-flex gap-3 align-items-start">
+              <div class="value-icon-box flex-shrink-0">
+                <i class="bi {{ val.icon }} fs-4 text-maroon"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold font-serif text-dark mb-1 fs-5">{{ val.title }}</h5>
+                <p class="text-secondary small mb-0 leading-relaxed">{{ val.desc }}</p>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Registration Office & Community Heritage Strip -->
+    <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-maroon text-white text-center">
+      <div class="row align-items-center g-3">
+        <div class="col-md-8 text-md-start">
+          <h4 class="font-serif fw-bold text-white mb-1 fs-4">Official Registration Office</h4>
+          <p class="text-white-50 mb-0 small">
+            <i class="bi bi-geo-alt-fill text-warning me-1"></i> B164/2 Awas Vikas Colony, Moradabad / Delhi NCR, Uttar Pradesh &bull; Toll-Free Helpline: 1800-848-2424
+          </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <a routerLink="/contact" class="btn btn-royal-gold px-4 py-2 fw-bold text-decoration-none">
+            <i class="bi bi-map-fill me-1"></i> Visit Office / Contact Us
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+

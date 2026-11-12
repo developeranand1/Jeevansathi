@@ -46,28 +46,33 @@
     <div class="collapse navbar-collapse" id="navbarMatrimonyNav">
       <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1 gap-lg-2">
         <li class="nav-item">
-          <a class="nav-link cursor-pointer">
+          <a routerLink="/" class="nav-link cursor-pointer">
             Home
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link cursor-pointer">
-            Membership
+          <a class="nav-link cursor-pointer" (click)="scrollToSection('pricing')">
+            Plans
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link cursor-pointer">
-            Find/Match
+          <a class="nav-link cursor-pointer" (click)="scrollToSection('kundli')">
+            Kundli Milan
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link cursor-pointer">
-            Blog
+          <a routerLink="/about-us" class="nav-link cursor-pointer">
+            About Us
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link cursor-pointer">
-            Success Stories
+          <a routerLink="/contact" class="nav-link cursor-pointer">
+            Contact
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/faq" class="nav-link cursor-pointer">
+            FAQ
           </a>
         </li>
       </ul>
@@ -86,7 +91,8 @@
         </button>
 
         <!-- Dashboard Link (If logged in) -->
-        <a routerLink="/dashboard" class="btn btn-royal-outline text-white border-warning text-decoration-none d-flex align-items-center">
+        <a routerLink="/dashboard"
+          class="btn btn-royal-outline text-white border-warning text-decoration-none d-flex align-items-center">
           <i class="bi bi-person-circle me-1 text-warning"></i> Dashboard
         </a>
 

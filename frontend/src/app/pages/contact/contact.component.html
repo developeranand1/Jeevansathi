@@ -1,0 +1,233 @@
+<div class="page-wrapper bg-sand min-vh-100">
+  
+  <!-- Royal Banner Header -->
+  <section class="page-header-royal py-5 text-center text-white position-relative">
+    <div class="container px-3">
+      <div class="tagline-pill-banner shadow-sm mb-3 d-inline-block">
+        <h2 class="hindi-tagline mb-0">हम रिश्ता नहीं परिवार बनाते हैं।</h2>
+      </div>
+      <h1 class="display-6 fw-bold font-serif mb-2 text-white">Contact & Help Center</h1>
+      <p class="text-white-50 max-w-700 mx-auto fs-6 mb-3">
+        Have questions about matchmaking, Kundli Milan, or verified profiles? Our dedicated family relationship team is here to assist you 7 days a week.
+      </p>
+      <nav aria-label="breadcrumb" class="d-inline-block">
+        <ol class="breadcrumb justify-content-center mb-0 small">
+          <li class="breadcrumb-item"><a routerLink="/" class="text-warning text-decoration-none"><i class="bi bi-house-door-fill me-1"></i>Home</a></li>
+          <li class="breadcrumb-item active text-white-50" aria-current="page">Contact Us</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Quick Action Cards (Mobile-Friendly Grid) -->
+  <div class="container py-4 px-3" style="max-width: 1200px;">
+    
+    <div class="row g-3 mb-4">
+      <!-- Card 1: Toll Free -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white text-center h-100 contact-quick-card">
+          <div class="quick-icon-circle mx-auto mb-2 text-maroon bg-maroon-subtle">
+            <i class="bi bi-telephone-inbound-fill fs-3"></i>
+          </div>
+          <h5 class="fw-bold font-serif text-dark mb-1 fs-6">Toll-Free Helpline</h5>
+          <a href="tel:18008482424" class="text-maroon fw-bold fs-6 text-decoration-none d-block mb-1">
+            1800-848-2424
+          </a>
+          <span class="text-muted small">Toll-Free (All Networks)</span>
+        </div>
+      </div>
+
+      <!-- Card 2: WhatsApp Support -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white text-center h-100 contact-quick-card">
+          <div class="quick-icon-circle mx-auto mb-2 text-success bg-success-subtle">
+            <i class="bi bi-whatsapp fs-3"></i>
+          </div>
+          <h5 class="fw-bold font-serif text-dark mb-1 fs-6">WhatsApp Helpline</h5>
+          <a href="https://wa.me/919876543210" target="_blank" class="text-success fw-bold fs-6 text-decoration-none d-block mb-1">
+            +91 98765 43210
+          </a>
+          <span class="text-muted small">Quick Chat & Document Verification</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Email Support -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white text-center h-100 contact-quick-card">
+          <div class="quick-icon-circle mx-auto mb-2 text-primary bg-primary-subtle">
+            <i class="bi bi-envelope-heart-fill fs-3"></i>
+          </div>
+          <h5 class="fw-bold font-serif text-dark mb-1 fs-6">Email Support</h5>
+          <a href="mailto:helpline@jeevansathimarriage.com" class="text-dark fw-bold small text-decoration-none d-block mb-1 text-truncate">
+            helpline&#64;jeevansathimarriage.com
+          </a>
+          <span class="text-muted small">Response within 2-4 Hours</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Office Timings -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white text-center h-100 contact-quick-card">
+          <div class="quick-icon-circle mx-auto mb-2 text-warning bg-warning-subtle">
+            <i class="bi bi-clock-history fs-3 text-dark"></i>
+          </div>
+          <h5 class="fw-bold font-serif text-dark mb-1 fs-6">Visiting Hours</h5>
+          <div class="text-dark fw-bold small mb-1">9:00 AM - 9:00 PM IST</div>
+          <span class="text-muted small">Open 7 Days (Mon - Sun)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form & Address with Map Location -->
+    <div class="row g-4 mb-4">
+      
+      <!-- Left Column: Send Message Form -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white h-100">
+          <span class="badge bg-gold text-dark fw-bold px-3 py-2 align-self-start mb-2">FAMILY HELPDESK</span>
+          <h3 class="font-serif fw-bold text-maroon mb-2 fs-4">Send Us a Message</h3>
+          <p class="text-secondary small mb-3">
+            Fill in your query and our Senior Relationship Counselor will connect with you.
+          </p>
+
+          @if (isSubmitted()) {
+            <div class="p-4 rounded-4 bg-success-subtle text-center my-auto">
+              <i class="bi bi-check-circle-fill text-success display-4 mb-2 d-block"></i>
+              <h5 class="fw-bold text-dark font-serif mb-1">Dhanyawad! Message Received</h5>
+              <p class="text-secondary small mb-3">
+                Our Relationship Manager will reach out to you on your registered contact number shortly.
+              </p>
+              <button type="button" class="btn btn-sm btn-maroon px-3 py-2" (click)="resetForm()">
+                <i class="bi bi-arrow-repeat me-1"></i> Send Another Query
+              </button>
+            </div>
+          } @else {
+            <form (ngSubmit)="onSubmit()" class="d-flex flex-column gap-3">
+              
+              <!-- Full Name -->
+              <div>
+                <label class="form-label small fw-semibold text-secondary mb-1">Full Name (Candidate or Parent) *</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
+                  <input type="text" class="form-control border-start-0" [(ngModel)]="name" name="name" placeholder="e.g. Ramesh Sharma" required>
+                </div>
+              </div>
+
+              <!-- Mobile Number -->
+              <div>
+                <label class="form-label small fw-semibold text-secondary mb-1">Mobile / WhatsApp Number *</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-telephone text-muted"></i></span>
+                  <input type="tel" class="form-control border-start-0" [(ngModel)]="mobile" name="mobile" placeholder="10-digit Mobile Number" required>
+                </div>
+              </div>
+
+              <!-- Email Address -->
+              <div>
+                <label class="form-label small fw-semibold text-secondary mb-1">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope text-muted"></i></span>
+                  <input type="email" class="form-control border-start-0" [(ngModel)]="email" name="email" placeholder="name@example.com">
+                </div>
+              </div>
+
+              <!-- Purpose / Subject -->
+              <div>
+                <label class="form-label small fw-semibold text-secondary mb-1">Inquiry Topic</label>
+                <select class="form-select" [(ngModel)]="subject" name="subject">
+                  <option value="Profile Assistance & Verification">Profile Assistance & ID Verification</option>
+                  <option value="Kundli Milan & Astrological Query">Kundli Milan & Astrological Consultation</option>
+                  <option value="Classic Membership Upgrade">Classic Membership Upgrade & Contact Tokens</option>
+                  <option value="Relationship Manager Service">Personal Relationship Manager (VIP Assistance)</option>
+                  <option value="Feedback & Grievance">Feedback & Grievance Support</option>
+                </select>
+              </div>
+
+              <!-- Message -->
+              <div>
+                <label class="form-label small fw-semibold text-secondary mb-1">Your Message or Matrimony ID *</label>
+                <textarea class="form-control" rows="3" [(ngModel)]="message" name="message" placeholder="Please describe how we can assist your family..." required></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-maroon w-100 py-2 fw-semibold shadow-sm" [disabled]="isSubmitting()">
+                @if (isSubmitting()) {
+                  <span class="spinner-border spinner-border-sm me-2"></span> Submitting...
+                } @else {
+                  <i class="bi bi-send-fill me-2"></i> Submit Inquiry
+                }
+              </button>
+
+            </form>
+          }
+        </div>
+      </div>
+
+      <!-- Right Column: Official Address with Map Location -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white h-100 d-flex flex-column">
+          
+          <span class="badge bg-gold text-dark fw-bold px-3 py-2 align-self-start mb-2">OFFICIAL HEAD OFFICE</span>
+          <h3 class="font-serif fw-bold text-maroon mb-2 fs-4">Visit Our Office</h3>
+          
+          <div class="address-box p-3 rounded-3 bg-light border mb-3">
+            <div class="d-flex align-items-start gap-3">
+              <div class="address-pin-icon text-maroon">
+                <i class="bi bi-geo-alt-fill fs-3"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold font-serif text-dark mb-1 fs-6">{{ officeAddress.title }}</h5>
+                <div class="text-secondary small mb-1">
+                  <strong>Street:</strong> {{ officeAddress.street }}
+                </div>
+                <div class="text-secondary small mb-1">
+                  <strong>Location:</strong> {{ officeAddress.city }}, {{ officeAddress.state }}
+                </div>
+                <div class="text-secondary small">
+                  <strong>Landmark:</strong> Near Main Community Center, Awas Vikas Colony
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Embedded Google Map Location -->
+          <div class="map-container rounded-3 overflow-hidden border mb-3 flex-grow-1 position-relative" style="min-height: 240px;">
+            <iframe
+              src="https://maps.google.com/maps?q=B164+Awas+Vikas+Colony+Moradabad+Uttar+Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0; min-height: 240px; display: block;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Jeevansathi Marriage Office Location Map">
+            </iframe>
+          </div>
+
+          <!-- Directions Action Buttons -->
+          <div class="d-flex flex-wrap gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query=B164+Awas+Vikas+Colony+Moradabad" target="_blank" class="btn btn-outline-maroon btn-sm px-3 py-2 flex-grow-1">
+              <i class="bi bi-compass-fill me-1"></i> Open in Google Maps
+            </a>
+            <a href="tel:18008482424" class="btn btn-maroon btn-sm px-3 py-2 flex-grow-1">
+              <i class="bi bi-telephone-fill me-1"></i> Call Before Visiting
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Assurance Strip -->
+    <div class="card border-0 shadow-sm rounded-4 p-3 bg-maroon text-white text-center">
+      <div class="d-flex flex-column flex-md-row justify-content-around align-items-center gap-2 small">
+        <div><i class="bi bi-shield-check text-warning me-1"></i> 100% Confidential Consultation</div>
+        <div><i class="bi bi-stars text-warning me-1"></i> Vedic Astrologer Available on Appointment</div>
+        <div><i class="bi bi-check-circle-fill text-warning me-1"></i> Transparent & Fair Pricing</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+

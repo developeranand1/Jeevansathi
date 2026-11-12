@@ -35,7 +35,7 @@
             </div>
 
             <!-- Price & Token Ribbon (Matching billboard blue ribbon) -->
-            <div class="plan-token-ribbon px-2 py-2.5 text-center">
+            <div class="plan-token-ribbon px-2 py-3 text-center">
               <div class="price-val-row d-flex align-items-baseline justify-content-center">
                 <span class="price-val">{{ p.price }}</span>
                 <span class="price-period ms-1">/ {{ p.period }}</span>
@@ -57,7 +57,7 @@
               <!-- Upgrade / Pay Button -->
               <button
                 type="button"
-                class="btn w-100 py-2.5 fw-bold btn-plan-action shadow-sm mt-auto"
+                class="btn w-100 py-2 fw-bold btn-plan-action shadow-sm mt-auto"
                 [ngClass]="p.isPopular ? 'btn-popular-gold' : 'btn-card-gold'"
                 (click)="openCheckout(p)"
               >
@@ -216,12 +216,12 @@
 
                     <ul class="nav nav-pills nav-fill mb-3 bg-light p-1 rounded-3 small">
                       <li class="nav-item">
-                        <button type="button" class="nav-link py-1.5" [class.active]="activePaymentTab() === 'upi'" (click)="activePaymentTab.set('upi')">
+                        <button type="button" class="nav-link py-2" [class.active]="activePaymentTab() === 'upi'" (click)="activePaymentTab.set('upi')">
                           <i class="bi bi-qr-code me-1"></i> UPI / QR Code
                         </button>
                       </li>
                       <li class="nav-item">
-                        <button type="button" class="nav-link py-1.5" [class.active]="activePaymentTab() === 'razorpay'" (click)="activePaymentTab.set('razorpay')">
+                        <button type="button" class="nav-link py-2" [class.active]="activePaymentTab() === 'razorpay'" (click)="activePaymentTab.set('razorpay')">
                           <i class="bi bi-credit-card me-1"></i> Razorpay / Cards
                         </button>
                       </li>
@@ -276,7 +276,7 @@
                           <p class="text-muted small mb-0">Pay with Debit Cards, Credit Cards, NetBanking (All Indian Banks), and Digital Wallets.</p>
                         </div>
 
-                        <button type="button" class="btn btn-maroon w-100 py-2.5 shadow-sm fw-bold" [disabled]="isProcessing()" (click)="payWithRazorpay()">
+                        <button type="button" class="btn btn-maroon w-100 py-2 shadow-sm fw-bold" [disabled]="isProcessing()" (click)="payWithRazorpay()">
                           @if (isProcessing()) {
                             <span class="spinner-border spinner-border-sm me-1"></span> Processing Gateway...
                           } @else {

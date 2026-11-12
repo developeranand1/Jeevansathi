@@ -1,0 +1,158 @@
+<div class="page-wrapper bg-sand min-vh-100">
+  
+  <!-- Royal Banner Header -->
+  <section class="page-header-royal py-5 text-center text-white position-relative">
+    <div class="container px-3">
+      <div class="tagline-pill-banner shadow-sm mb-3 d-inline-block">
+        <h2 class="hindi-tagline mb-0">हम रिश्ता नहीं परिवार बनाते हैं।</h2>
+      </div>
+      <h1 class="display-6 fw-bold font-serif mb-2 text-white">Frequently Asked Questions</h1>
+      <p class="text-white-50 max-w-700 mx-auto fs-6 mb-3">
+        Find quick answers to common queries regarding matrimonial registration, Kundli Milan, contact tokens, and candidate safety.
+      </p>
+      <nav aria-label="breadcrumb" class="d-inline-block">
+        <ol class="breadcrumb justify-content-center mb-0 small">
+          <li class="breadcrumb-item"><a routerLink="/" class="text-warning text-decoration-none"><i class="bi bi-house-door-fill me-1"></i>Home</a></li>
+          <li class="breadcrumb-item active text-white-50" aria-current="page">FAQ</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <div class="container py-4 px-3" style="max-width: 1080px;">
+    
+    <!-- Search Bar Card -->
+    <div class="card border-0 shadow-sm rounded-4 p-3 bg-white mb-4">
+      <div class="input-group">
+        <span class="input-group-text bg-light border-end-0 text-maroon">
+          <i class="bi bi-search fs-5"></i>
+        </span>
+        <input
+          type="text"
+          class="form-control border-start-0 py-2 fs-6"
+          placeholder="Search question (e.g. Kundli, Contact Tokens, Photo Privacy)..."
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+        >
+        @if (searchQuery()) {
+          <button class="btn btn-outline-secondary border-start-0" type="button" (click)="searchQuery.set('')">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Category Filter Tabs (Scrollable on Mobile) -->
+    <div class="d-flex overflow-x-auto gap-2 pb-2 mb-4 scrollbar-none">
+      <button
+        type="button"
+        class="btn btn-sm rounded-pill px-3 py-2 text-nowrap fw-semibold category-pill-btn"
+        [class.active-category]="selectedCategory() === 'all'"
+        (click)="setCategory('all')"
+      >
+        <i class="bi bi-grid-fill me-1"></i> All Questions ({{ faqs().length }})
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-sm rounded-pill px-3 py-2 text-nowrap fw-semibold category-pill-btn"
+        [class.active-category]="selectedCategory() === 'general'"
+        (click)="setCategory('general')"
+      >
+        <i class="bi bi-person-circle me-1"></i> Registration & Profile
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-sm rounded-pill px-3 py-2 text-nowrap fw-semibold category-pill-btn"
+        [class.active-category]="selectedCategory() === 'kundli'"
+        (click)="setCategory('kundli')"
+      >
+        <i class="bi bi-stars me-1"></i> Kundli & Astrology
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-sm rounded-pill px-3 py-2 text-nowrap fw-semibold category-pill-btn"
+        [class.active-category]="selectedCategory() === 'membership'"
+        (click)="setCategory('membership')"
+      >
+        <i class="bi bi-gem me-1"></i> Plans & Tokens
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-sm rounded-pill px-3 py-2 text-nowrap fw-semibold category-pill-btn"
+        [class.active-category]="selectedCategory() === 'safety'"
+        (click)="setCategory('safety')"
+      >
+        <i class="bi bi-shield-check me-1"></i> Safety & Privacy
+      </button>
+    </div>
+
+    <!-- FAQ Accordion List -->
+    <div class="d-flex flex-column gap-3 mb-5">
+      @for (faq of filteredFaqs(); track faq.id) {
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white faq-accordion-card" [class.faq-card-open]="faq.isOpen">
+          
+          <button
+            type="button"
+            class="btn text-start p-3 p-md-4 w-100 d-flex justify-content-between align-items-center gap-3 border-0 bg-transparent faq-header-btn"
+            (click)="toggleFaq(faq.id)"
+          >
+            <div class="d-flex align-items-center gap-2">
+              <span class="faq-q-badge text-maroon bg-gold-subtle rounded-circle d-flex align-items-center justify-content-center fw-bold">Q</span>
+              <span class="font-serif fw-bold text-dark fs-6">{{ faq.question }}</span>
+            </div>
+            <i class="bi fs-5 text-maroon transition-icon" [ngClass]="faq.isOpen ? 'bi-dash-circle-fill' : 'bi-plus-circle'"></i>
+          </button>
+
+          @if (faq.isOpen) {
+            <div class="px-3 px-md-4 pb-3 pb-md-4 border-top pt-3 bg-light-subtle animate-fade-in">
+              <p class="text-secondary fs-6 leading-relaxed mb-0">
+                {{ faq.answer }}
+              </p>
+            </div>
+          }
+
+        </div>
+      }
+
+      @if (filteredFaqs().length === 0) {
+        <div class="card border-0 shadow-sm rounded-4 p-5 bg-white text-center">
+          <i class="bi bi-search fs-1 text-muted mb-2"></i>
+          <h5 class="fw-bold text-dark font-serif mb-1">No matching questions found</h5>
+          <p class="text-muted small mb-3">Try searching with a different keyword or browse all categories.</p>
+          <button type="button" class="btn btn-outline-maroon btn-sm px-3 py-2 mx-auto" (click)="searchQuery.set(''); setCategory('all')">
+            Reset Search
+          </button>
+        </div>
+      }
+    </div>
+
+    <!-- Still have questions? Helpline Card -->
+    <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-maroon text-white text-center">
+      <div class="row align-items-center g-3">
+        <div class="col-md-8 text-md-start">
+          <h4 class="font-serif fw-bold text-white mb-1 fs-4">Still have questions or need assistance?</h4>
+          <p class="text-white-50 mb-0 small">
+            Our Senior Matrimonial Relationship Managers are happy to guide you personally over phone or WhatsApp.
+          </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <div class="d-flex flex-wrap gap-2 justify-content-md-end">
+            <a href="tel:18008482424" class="btn btn-royal-gold px-3 py-2 fw-semibold text-nowrap">
+              <i class="bi bi-telephone-fill me-1"></i> Call 1800-848-2424
+            </a>
+            <a routerLink="/contact" class="btn btn-outline-light px-3 py-2 fw-semibold text-nowrap">
+              <i class="bi bi-envelope-fill me-1"></i> Contact Desk
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+

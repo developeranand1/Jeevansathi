@@ -1,0 +1,101 @@
+.page-header-royal {
+  background: linear-gradient(135deg, #43040a 0%, #5d0813 50%, #2f0205 100%);
+  border-bottom: 3px solid var(--sacred-gold);
+}
+
+.tagline-pill-banner {
+  background: #ffea00;
+  color: #1a1a1a;
+  padding: 8px 32px;
+  border-radius: 40px;
+  border: 3px solid #1a1a1a;
+  display: inline-block;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.hindi-tagline {
+  font-family: 'Playfair Display', serif, sans-serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  letter-spacing: 0.5px;
+  color: #000000;
+}
+
+@media (max-width: 768px) {
+  .hindi-tagline {
+    font-size: 1.15rem;
+  }
+  .tagline-pill-banner {
+    padding: 6px 18px;
+  }
+}
+
+.contact-quick-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid rgba(212, 175, 55, 0.2) !important;
+}
+
+.contact-quick-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+.quick-icon-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-maroon-subtle {
+  background-color: rgba(122, 12, 30, 0.1);
+}
+
+.bg-maroon {
+  background-color: #550712 !important;
+}
+
+.text-maroon {
+  color: #7a0c1e !important;
+}
+
+.btn-maroon {
+  background-color: #7a0c1e;
+  color: #ffffff;
+  border: none;
+  transition: all 0.25s ease;
+}
+
+.btn-maroon:hover {
+  background-color: #550712;
+  color: #ffffff;
+}
+
+.btn-outline-maroon {
+  color: #7a0c1e;
+  border: 1.5px solid #7a0c1e;
+  background: transparent;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-maroon:hover {
+  background-color: #7a0c1e;
+  color: #ffffff;
+}
+
+.bg-gold {
+  background-color: #ffd700 !important;
+}
+
+.address-box {
+  background-color: #fcfbf9;
+  border-color: #ede7dd !important;
+}
+
+.map-container iframe {
+  width: 100%;
+  min-height: 240px;
+}
+
