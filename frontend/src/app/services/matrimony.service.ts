@@ -508,6 +508,37 @@ export class MatrimonyService {
   readonly selectedProfile = signal<MatrimonialProfile | null>(null);
   readonly toasts = signal<{ id: number; message: string; type: string }[]>([]);
 
+  // User Authentication State
+  readonly currentUser = signal<any | null>(this.getInitialUser());
+  readonly isLoggedIn = computed(() => !!this.currentUser());
+
+  private getInitialUser(): any | null {
+    if (typeof localStorage === 'undefined') return null;
+    const token = localStorage.getItem('user_token');
+    const stored = localStorage.getItem('user_data');
+    if (token && stored) {
+      try {
+        return JSON.parse(stored);
+      } catch (e) {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  setCurrentUser(user: any): void {
+    this.currentUser.set(user);
+  }
+
+  logout(): void {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem('user_token');
+      localStorage.removeItem('user_data');
+    }
+    this.currentUser.set(null);
+    this.showToast('You have been logged out successfully.', 'info');
+  }
+
   // Search filter signal
   readonly filter = signal<SearchFilter>({
     gender: 'all',

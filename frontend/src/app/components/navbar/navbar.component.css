@@ -88,6 +88,21 @@
   transform: scale(1.05);
 }
 
+.btn-royal-outline {
+  border: 1.5px solid var(--sacred-gold) !important;
+  background: rgba(212, 175, 55, 0.12);
+  color: #FFFFFF !important;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.btn-royal-outline:hover {
+  background: var(--sacred-gold);
+  color: #38040C !important;
+}
+
 .cursor-pointer {
   cursor: pointer;
 }

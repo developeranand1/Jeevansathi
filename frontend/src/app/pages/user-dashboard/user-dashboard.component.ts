@@ -66,9 +66,7 @@ export class UserDashboardComponent implements OnInit {
   }
 
   logout(): void {
-    localStorage.removeItem('user_token');
-    localStorage.removeItem('user_data');
-    this.matrimonyService.showToast('You have been logged out successfully.', 'info');
+    this.matrimonyService.logout();
     this.router.navigate(['/login']);
   }
 }

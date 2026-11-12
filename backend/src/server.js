@@ -5,11 +5,14 @@ const connectDB = require('./config/db');
 
 const PORT = process.env.PORT || 6000;
 
-// Connect to Database and start server
+// Start HTTP server immediately
+const server = app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
+
+// Connect to MongoDB asynchronously
 connectDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
-  });
+  console.log('Database sync complete');
 }).catch((err) => {
-  console.error('Failed to start server:', err);
+  console.error('Failed to connect to database:', err.message);
 });

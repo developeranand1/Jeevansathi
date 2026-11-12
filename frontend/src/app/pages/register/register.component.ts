@@ -126,6 +126,7 @@ export class RegisterComponent {
         if (res.data?.access_token) {
           localStorage.setItem('user_token', res.data.access_token);
           localStorage.setItem('user_data', JSON.stringify(res.data.user));
+          this.matrimonyService.setCurrentUser(res.data.user);
         }
         this.matrimonyService.showToast(
           `Registration Successful! Matrimony ID: ${res.data?.user?.matrimony_id || 'Generated'}`,

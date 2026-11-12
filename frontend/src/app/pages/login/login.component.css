@@ -26,6 +26,80 @@
   justify-content: center;
 }
 
+.avatar-letter {
+  width: 42px;
+  height: 42px;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.btn-royal-primary {
+  background: #7a0c1e !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(122, 12, 30, 0.25);
+}
+
+.btn-royal-gold {
+  background: linear-gradient(135deg, #ffd700 0%, #f59e0b 100%);
+  color: #2e0206 !important;
+  border: none;
+  transition: all 0.25s ease;
+}
+
+.btn-royal-gold:hover {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #000000 !important;
+  box-shadow: 0 4px 14px rgba(255, 215, 0, 0.4);
+}
+
+.btn-maroon {
+  background-color: #7a0c1e;
+  color: #ffffff;
+  border: none;
+  transition: all 0.25s ease;
+}
+
+.btn-maroon:hover {
+  background-color: #550712;
+  color: #ffffff;
+}
+
+.btn-outline-maroon {
+  color: #7a0c1e;
+  border: 1.5px solid #7a0c1e;
+  background: transparent;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-maroon:hover {
+  background-color: #7a0c1e;
+  color: #ffffff;
+}
+
+.bg-maroon {
+  background-color: #7a0c1e !important;
+}
+
+.text-maroon {
+  color: #7a0c1e !important;
+}
+
+.bg-gold {
+  background-color: #ffd700 !important;
+}
+
+.text-gold {
+  color: #ffd700 !important;
+}
+
+.font-size-xs {
+  font-size: 0.75rem;
+}
+
+.letter-spacing-1 {
+  letter-spacing: 0.08em;
+}
+
 .letter-spacing-2 {
   letter-spacing: 0.35em;
 }

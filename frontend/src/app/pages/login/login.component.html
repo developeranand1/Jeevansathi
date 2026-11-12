@@ -1,11 +1,12 @@
-<div class="login-page-wrapper py-5">
-  <div class="container">
-    <div class="row justify-content-center align-items-center min-vh-75">
-      <div class="col-lg-10 col-xl-9">
+<div class="login-page-wrapper py-4 py-md-5">
+  <div class="container px-3">
+    <div class="row justify-content-center align-items-center">
+      <div class="col-lg-11 col-xl-10">
         <div class="card login-card border-0 shadow-lg overflow-hidden rounded-4">
           <div class="row g-0">
-            <!-- Left Info Panel -->
-            <div class="col-md-5 login-side-panel p-4 p-lg-5 text-white d-flex flex-column justify-content-between">
+            
+            <!-- Left Info Panel (Royal Maroon Brand Banner) -->
+            <div class="col-md-5 login-side-panel p-4 text-white d-flex flex-column justify-content-between">
               <div>
                 <a routerLink="/" class="text-decoration-none d-flex align-items-center gap-2 mb-4">
                   <div class="brand-badge-circle">
@@ -17,155 +18,292 @@
                   </div>
                 </a>
 
-                <h3 class="fw-bold font-serif mb-3 text-white">Find Your Ideal Life Companion</h3>
+                <div class="badge bg-warning text-dark font-serif px-2 py-1 mb-3 fw-bold">
+                  हम रिश्ता नहीं परिवार बनाते हैं।
+                </div>
+
+                <h3 class="fw-bold font-serif mb-2 text-white fs-4">Candidate & Family Login</h3>
                 <p class="text-white-50 small mb-4 leading-relaxed">
-                  Log in to connect with verified brides and grooms across all Indian communities with complete privacy protection.
+                  Log in to access your matrimonial dashboard, unlock verified WhatsApp contacts, and view 36-Guna Kundli Milan reports.
                 </p>
 
-                <div class="d-flex flex-column gap-3 small text-white-75 mb-4">
+                <!-- Value Props -->
+                <div class="d-flex flex-column gap-2 small text-white-75 mb-4">
                   <div class="d-flex align-items-center gap-2">
-                    <i class="bi bi-shield-fill-check text-warning fs-5"></i>
-                    <span>100% Manually Screened Biodatas</span>
+                    <i class="bi bi-patch-check-fill text-warning fs-5"></i>
+                    <span>100% ID Verified Profiles</span>
                   </div>
                   <div class="d-flex align-items-center gap-2">
                     <i class="bi bi-lock-fill text-warning fs-5"></i>
-                    <span>Strict Photo & Contact Privacy</span>
+                    <span>Photo & Contact Number Privacy</span>
                   </div>
                   <div class="d-flex align-items-center gap-2">
                     <i class="bi bi-stars text-warning fs-5"></i>
-                    <span>Astrological Kundli Compatibility</span>
+                    <span>Ashtakoot 36-Guna Compatibility</span>
                   </div>
                 </div>
               </div>
 
-              <div class="border-top border-light border-opacity-10 pt-3 small text-white-50">
-                <i class="bi bi-headset text-warning me-1"></i> Helpline: 1800-848-2424 (Toll-Free)
+              <!-- Quick Demo Accounts Widget for Testers -->
+              <div class="p-3 rounded-3 bg-black bg-opacity-25 border border-warning border-opacity-25 mt-auto">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="text-warning small fw-bold">
+                    <i class="bi bi-lightning-charge-fill me-1"></i> Quick Test Accounts
+                  </span>
+                  <span class="badge bg-gold text-dark font-size-xs">1-Click</span>
+                </div>
+                
+                <div class="d-flex flex-column gap-2">
+                  @for (acc of demoAccounts; track acc.login_id) {
+                    <div class="d-flex justify-content-between align-items-center bg-white bg-opacity-10 p-2 rounded-2">
+                      <div class="text-truncate me-2">
+                        <div class="small fw-semibold text-white text-truncate">{{ acc.name }}</div>
+                        <div class="text-white-50 font-size-xs">{{ acc.mobile }}</div>
+                      </div>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-royal-gold px-2 py-1 font-size-xs text-nowrap fw-bold"
+                        (click)="quickLogin(acc)"
+                        title="Instant Login to Dashboard"
+                      >
+                        ⚡ Login
+                      </button>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="border-top border-light border-opacity-10 pt-3 mt-3 small text-white-50">
+                <i class="bi bi-headset text-warning me-1"></i> Helpline: 1800-848-2424 (9AM - 9PM IST)
               </div>
             </div>
 
             <!-- Right Form Panel -->
-            <div class="col-md-7 p-4 p-lg-5 bg-white d-flex flex-column justify-content-center">
-              <div class="mb-4">
-                <h3 class="fw-bold text-dark font-serif mb-1">Welcome Back</h3>
-                <p class="text-muted small">Please sign in to access your matrimony account and shortlisted matches.</p>
+            <div class="col-md-7 p-4 p-md-5 bg-white d-flex flex-column justify-content-center">
+              
+              <div class="mb-3">
+                <h3 class="fw-bold text-dark font-serif mb-1 fs-4">Sign In to Dashboard</h3>
+                <p class="text-muted small mb-0">Select your preferred login method or use instant test accounts.</p>
               </div>
 
-              <!-- Login Mode Tabs -->
-              <div class="d-flex p-1 bg-light rounded-pill mb-4 border">
+              <!-- Login Mode Tabs (Mobile-Friendly) -->
+              <div class="d-flex p-1 bg-light rounded-pill mb-3 border">
                 <button
                   type="button"
-                  class="btn btn-sm rounded-pill flex-grow-1"
-                  [class.btn-royal-primary]="loginMode() === 'otp'"
-                  (click)="loginMode.set('otp')"
-                >
-                  <i class="bi bi-phone me-1"></i> Mobile with OTP
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-sm rounded-pill flex-grow-1"
+                  class="btn btn-sm rounded-pill flex-grow-1 fw-semibold py-2"
                   [class.btn-royal-primary]="loginMode() === 'password'"
-                  (click)="loginMode.set('password')"
+                  [class.text-muted]="loginMode() !== 'password'"
+                  (click)="setMode('password')"
                 >
-                  <i class="bi bi-key me-1"></i> ID & Password
+                  <i class="bi bi-key-fill me-1"></i> Phone / Email & Password
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm rounded-pill flex-grow-1 fw-semibold py-2"
+                  [class.btn-royal-primary]="loginMode() === 'otp'"
+                  [class.text-muted]="loginMode() !== 'otp'"
+                  (click)="setMode('otp')"
+                >
+                  <i class="bi bi-phone-fill me-1"></i> Mobile with OTP
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm rounded-pill flex-grow-1 fw-semibold py-2"
+                  [class.btn-royal-primary]="loginMode() === 'demo'"
+                  [class.text-muted]="loginMode() !== 'demo'"
+                  (click)="setMode('demo')"
+                >
+                  <i class="bi bi-person-badge-fill me-1"></i> Test Accounts
                 </button>
               </div>
 
-              <!-- Reactive Form -->
-              <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-                <div class="mb-3">
-                  <label class="form-label small fw-semibold text-secondary">
-                    {{ loginMode() === 'otp' ? 'Registered Mobile Number' : 'Matrimony ID or Email' }}
-                  </label>
-                  <div class="input-group">
-                    @if (loginMode() === 'otp') {
-                      <span class="input-group-text bg-light text-muted fw-bold">+91</span>
-                    }
-                    <input
-                      type="text"
-                      class="form-control form-control-royal"
-                      formControlName="identifier"
-                      placeholder="{{ loginMode() === 'otp' ? '10-digit mobile number' : 'Enter Email or ID (e.g. JS-1024)' }}"
-                    />
+              <!-- TAB 1: Password Login Form -->
+              @if (loginMode() === 'password') {
+                <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="d-flex flex-column gap-3">
+                  
+                  <div>
+                    <label class="form-label small fw-semibold text-secondary mb-1">
+                      Mobile Number or Registered Email *
+                    </label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-light text-muted"><i class="bi bi-person-fill"></i></span>
+                      <input
+                        type="text"
+                        class="form-control"
+                        formControlName="identifier"
+                        placeholder="Enter 10-digit mobile or Email"
+                        required
+                      />
+                    </div>
                   </div>
-                </div>
 
-                @if (loginMode() === 'otp') {
+                  <div>
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <label class="form-label small fw-semibold text-secondary mb-0">Password *</label>
+                      <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none text-maroon" (click)="setMode('otp')">
+                        Login via OTP instead?
+                      </button>
+                    </div>
+                    <div class="input-group">
+                      <span class="input-group-text bg-light text-muted"><i class="bi bi-lock-fill"></i></span>
+                      <input
+                        type="password"
+                        class="form-control"
+                        formControlName="password"
+                        placeholder="Enter password (e.g. Pass@1234)"
+                        required
+                      />
+                    </div>
+                    <div class="small text-muted mt-1 font-size-xs">
+                      <i class="bi bi-info-circle me-1 text-gold"></i> Test Password: <strong class="text-dark">Pass@1234</strong>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="btn btn-royal-gold w-100 py-2 fs-6 shadow-sm fw-bold mt-2"
+                    [disabled]="isLoading()"
+                  >
+                    @if (isLoading()) {
+                      <span class="spinner-border spinner-border-sm me-2"></span> Authenticating...
+                    } @else {
+                      <i class="bi bi-box-arrow-in-right me-2"></i> Sign In to Dashboard
+                    }
+                  </button>
+
+                </form>
+              }
+
+              <!-- TAB 2: OTP Login Form -->
+              @if (loginMode() === 'otp') {
+                <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="d-flex flex-column gap-3">
+                  
+                  <div>
+                    <label class="form-label small fw-semibold text-secondary mb-1">Registered Mobile Number *</label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-light text-muted fw-bold">+91</span>
+                      <input
+                        type="tel"
+                        class="form-control"
+                        formControlName="identifier"
+                        placeholder="10-digit Mobile Number"
+                        required
+                      />
+                    </div>
+                  </div>
+
                   @if (!otpSent()) {
                     <button
                       type="button"
-                      class="btn btn-outline-warning text-dark w-100 py-2 mb-3 fw-semibold"
+                      class="btn btn-outline-maroon w-100 py-2 fw-semibold"
                       (click)="sendOtp()"
                       [disabled]="isLoading()"
                     >
                       @if (isLoading()) {
-                        <span class="spinner-border spinner-border-sm me-1"></span> Sending...
+                        <span class="spinner-border spinner-border-sm me-2"></span> Sending...
                       } @else {
-                        <i class="bi bi-send-fill me-1"></i> Send One-Time Password (OTP)
+                        <i class="bi bi-send-fill me-2"></i> Send One-Time Password (OTP)
                       }
                     </button>
                   } @else {
-                    <div class="mb-3">
+                    <div>
                       <div class="d-flex justify-content-between align-items-center mb-1">
                         <label class="form-label small fw-semibold text-secondary mb-0">Enter 4-Digit OTP</label>
-                        <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none text-danger" (click)="sendOtp()">Resend OTP</button>
+                        <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none text-maroon" (click)="sendOtp()">Resend OTP</button>
                       </div>
                       <input
                         type="text"
-                        class="form-control form-control-royal text-center font-monospace fs-4 letter-spacing-2"
+                        class="form-control text-center font-monospace fs-4 letter-spacing-2"
                         formControlName="otp"
                         placeholder="••••"
                         maxlength="6"
                       />
                       <div class="small text-success mt-1">
-                        <i class="bi bi-check-circle-fill me-1"></i> Demo OTP auto-filled (5824)
+                        <i class="bi bi-check-circle-fill me-1"></i> Demo OTP auto-filled: <strong>5824</strong>
                       </div>
                     </div>
 
                     <button
                       type="submit"
-                      class="btn btn-royal-gold w-100 py-2 fs-6 shadow-sm"
+                      class="btn btn-royal-gold w-100 py-2 fs-6 shadow-sm fw-bold"
                       [disabled]="isLoading()"
                     >
                       @if (isLoading()) {
-                        <span class="spinner-border spinner-border-sm me-1"></span> Signing In...
+                        <span class="spinner-border spinner-border-sm me-2"></span> Verifying...
                       } @else {
-                        <i class="bi bi-shield-lock-fill me-1"></i> Verify & Sign In
+                        <i class="bi bi-shield-lock-fill me-2"></i> Verify OTP & Enter Dashboard
                       }
                     </button>
                   }
-                } @else {
-                  <div class="mb-3">
-                    <label class="form-label small fw-semibold text-secondary">Password</label>
-                    <input
-                      type="password"
-                      class="form-control form-control-royal"
-                      formControlName="password"
-                      placeholder="Enter account password"
-                    />
+
+                </form>
+              }
+
+              <!-- TAB 3: Test Accounts Direct Login -->
+              @if (loginMode() === 'demo') {
+                <div class="d-flex flex-column gap-3">
+                  <div class="alert alert-light border border-warning rounded-3 p-3 mb-0">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                      <i class="bi bi-stars text-warning fs-5"></i>
+                      <strong class="text-maroon">Instant Test Credentials</strong>
+                    </div>
+                    <p class="small text-muted mb-0">Click on any demo candidate profile below to instantly log in to the Dashboard.</p>
                   </div>
 
-                  <button
-                    type="submit"
-                    class="btn btn-royal-gold w-100 py-2 fs-6 shadow-sm"
-                    [disabled]="isLoading()"
-                  >
-                    @if (isLoading()) {
-                      <span class="spinner-border spinner-border-sm me-1"></span> Signing In...
-                    } @else {
-                      <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to Account
-                    }
-                  </button>
-                }
-              </form>
+                  @for (acc of demoAccounts; track acc.login_id) {
+                    <div class="card border rounded-3 p-3 bg-light d-flex flex-row justify-content-between align-items-center">
+                      <div class="d-flex align-items-center gap-3">
+                        <div class="avatar-letter rounded-circle bg-maroon text-white fw-bold d-flex align-items-center justify-content-center">
+                          {{ acc.avatarLetter }}
+                        </div>
+                        <div>
+                          <div class="fw-bold text-dark font-serif fs-6">{{ acc.name }}</div>
+                          <div class="text-muted small">
+                            Mobile: <strong class="text-dark">{{ acc.mobile }}</strong> &bull; Pass: <strong class="text-dark">{{ acc.password }}</strong>
+                          </div>
+                          <span class="badge {{ acc.badgeClass }} font-size-xs mt-1">{{ acc.badge }}</span>
+                        </div>
+                      </div>
 
-              <!-- Register Link -->
-              <div class="text-center mt-4 pt-3 border-top small">
+                      <button
+                        type="button"
+                        class="btn btn-maroon px-3 py-2 fw-semibold text-nowrap"
+                        (click)="quickLogin(acc)"
+                        [disabled]="isLoading()"
+                      >
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Login Now
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
+
+              <!-- Demo Fill Shortcuts Strip -->
+              <div class="mt-4 pt-3 border-top">
+                <div class="d-flex flex-wrap align-items-center gap-2 small text-muted">
+                  <span>Quick Fill Form:</span>
+                  @for (acc of demoAccounts; track acc.login_id) {
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-secondary py-1 px-2 font-size-xs"
+                      (click)="selectDemoAccount(acc)"
+                    >
+                      {{ acc.name.split(' ')[0] }}
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <!-- Register Free Link -->
+              <div class="text-center mt-3 pt-2 small">
                 <span class="text-muted">Don't have an account on Jeevansathi Marriage? </span>
-                <a routerLink="/register" class="text-danger fw-bold text-decoration-none ms-1">
+                <a routerLink="/register" class="text-maroon fw-bold text-decoration-none ms-1">
                   Register Free Here
                 </a>
               </div>
+
             </div>
+
           </div>
         </div>
       </div>

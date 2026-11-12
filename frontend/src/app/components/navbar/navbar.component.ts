@@ -26,6 +26,11 @@ export class NavbarComponent {
     }
   }
 
+  logout(): void {
+    this.matrimonyService.logout();
+    this.router.navigate(['/login']);
+  }
+
   private scrollElement(id: string): void {
     const el = document.getElementById(id);
     if (el) {
