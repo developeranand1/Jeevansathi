@@ -17,6 +17,7 @@ const getDashboardStats = async (req, res) => {
       pendingKyc,
       openReports,
       revenueResult,
+      recentPayments,
     ] = await Promise.all([
       User.countDocuments({ account_status: { $ne: 'DELETED' } }),
       User.countDocuments({ created_at: { $gte: today } }),
@@ -27,6 +28,11 @@ const getDashboardStats = async (req, res) => {
         { $match: { status: 'PAID' } },
         { $group: { _id: null, totalRevenue: { $sum: '$total_paid_inr' } } },
       ]),
+      Payment.find()
+        .populate('user_id', 'matrimony_id full_name email mobile is_premium')
+        .populate('plan_id', 'plan_name plan_code price_inr duration_days contact_views_limit')
+        .sort({ created_at: -1 })
+        .limit(8),
     ]);
 
     const totalRevenue = revenueResult.length > 0 ? revenueResult[0].totalRevenue : 0;
@@ -38,8 +44,10 @@ const getDashboardStats = async (req, res) => {
       pending_kyc: pendingKyc,
       open_reports: openReports,
       total_revenue_inr: totalRevenue,
+      recent_payments: recentPayments || [],
     });
   } catch (error) {
+    console.error('Dashboard stats error:', error);
     return errorResponse(res, error.message, 'SERVER_ERROR', 500);
   }
 };

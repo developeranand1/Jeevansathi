@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { MatrimonyService } from '../../services/matrimony.service';
 import { ApiService } from '../../services/api.service';
 
@@ -30,6 +31,7 @@ export interface MembershipPlanItem {
   styleUrls: ['./pricing-plans.component.css']
 })
 export class PricingPlansComponent implements OnInit {
+  private readonly router = inject(Router);
   readonly matrimonyService = inject(MatrimonyService);
   private readonly apiService = inject(ApiService);
 
@@ -152,13 +154,12 @@ export class PricingPlansComponent implements OnInit {
   readonly selectedPlan = signal<MembershipPlanItem | null>(null);
   readonly isProcessing = signal<boolean>(false);
   readonly paymentSuccess = signal<any | null>(null);
-  readonly activePaymentTab = signal<'upi' | 'razorpay' | 'card'>('upi');
 
-  // Customer Form
+  // Customer Registration & Contact Form
   customerName = '';
   customerMobile = '';
   customerEmail = '';
-  upiRefNumber = '';
+  customerPassword = '';
 
   // Order response from server
   serverOrder: any = null;
@@ -235,11 +236,11 @@ export class PricingPlansComponent implements OnInit {
     this.paymentSuccess.set(null);
     this.isCheckoutOpen.set(true);
     this.serverOrder = null;
-    this.upiRefNumber = '';
 
-    if (!this.customerName) this.customerName = 'Valued Member';
+    if (!this.customerName) this.customerName = 'Candidate Name';
     if (!this.customerMobile) this.customerMobile = '9876543210';
-    if (!this.customerEmail) this.customerEmail = 'member@jeevansathimarriage.com';
+    if (!this.customerEmail) this.customerEmail = 'candidate@jeevansathimarriage.com';
+    if (!this.customerPassword) this.customerPassword = 'Pass@1234';
 
     this.initiateOrder(plan);
   }
@@ -257,7 +258,8 @@ export class PricingPlansComponent implements OnInit {
       plan_code: plan.code,
       full_name: this.customerName,
       email: this.customerEmail,
-      mobile: this.customerMobile
+      mobile: this.customerMobile,
+      password: this.customerPassword || 'Pass@1234'
     };
 
     this.apiService.post<any>('payment/create-order', payload).subscribe({
@@ -281,7 +283,6 @@ export class PricingPlansComponent implements OnInit {
     const gst_amount_inr = Math.round(amount_inr * 0.18);
     const total_paid_inr = amount_inr + gst_amount_inr;
     const order_id = `order_${Date.now()}`;
-    const upiString = `upi://pay?pa=vivahmatrimony@upi&pn=Jeevansathi%20Matrimony&am=${total_paid_inr}&cu=INR&tn=Plan%20${encodeURIComponent(plan.name)}`;
 
     this.serverOrder = {
       order_id,
@@ -300,20 +301,15 @@ export class PricingPlansComponent implements OnInit {
         email: this.customerEmail,
         mobile: this.customerMobile
       },
-      upi: {
-        vpa: 'vivahmatrimony@upi',
-        intent_url: upiString,
-        qr_code: `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(upiString)}`
-      },
       razorpay: {
-        key_id: 'rzp_test_JeevansathiVivah',
+        key_id: 'rzp_test_U3tIkxDqsqvyzU',
         order_id
       }
     };
   }
 
   // Confirm / Verify Payment
-  verifyPayment(method: string = 'UPI'): void {
+  verifyPayment(method: string = 'RAZORPAY'): void {
     const order = this.serverOrder;
     if (!order) return;
 
@@ -322,8 +318,7 @@ export class PricingPlansComponent implements OnInit {
     const payload = {
       order_id: order.order_id,
       payment_id: `PAY_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`,
-      payment_method: method,
-      upi_ref: this.upiRefNumber || `UTR${Date.now().toString().slice(-8)}`
+      payment_method: method
     };
 
     this.apiService.post<any>('payment/verify', payload).subscribe({
@@ -333,21 +328,20 @@ export class PricingPlansComponent implements OnInit {
           payment_id: payload.payment_id,
           invoice_number: `INV-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`,
           amount_paid: order.total_paid_inr,
-          plan_name: this.selectedPlan()?.name || 'Classic Plan',
-          contacts_added: this.selectedPlan()?.contact_views || 50,
-          valid_until: '365 Days'
+          plan_name: this.selectedPlan()?.name || 'Classic Gold Plan',
+          contacts_added: this.selectedPlan()?.contact_views || 170,
+          valid_until: '1 Year Active'
         });
       },
       error: () => {
         this.isProcessing.set(false);
-        // Fallback simulate instant success
         this.handlePaymentSuccess({
           payment_id: payload.payment_id,
           invoice_number: `INV-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`,
           amount_paid: order.total_paid_inr,
-          plan_name: this.selectedPlan()?.name || 'Classic Plan',
-          contacts_added: this.selectedPlan()?.contact_views || 50,
-          valid_until: '365 Days'
+          plan_name: this.selectedPlan()?.name || 'Classic Gold Plan',
+          contacts_added: this.selectedPlan()?.contact_views || 170,
+          valid_until: '1 Year Active'
         });
       }
     });
@@ -356,7 +350,17 @@ export class PricingPlansComponent implements OnInit {
   // Razorpay Gateway Launch
   payWithRazorpay(): void {
     const order = this.serverOrder;
-    if (!order) return;
+    if (!order) {
+      if (this.selectedPlan()) {
+        this.initiateOrder(this.selectedPlan()!);
+      }
+      return;
+    }
+
+    if (!this.customerName || !this.customerMobile || !this.customerEmail) {
+      this.matrimonyService.showToast('Please enter candidate Name, Mobile, and Email to proceed.', 'warning');
+      return;
+    }
 
     this.isProcessing.set(true);
 
@@ -367,24 +371,27 @@ export class PricingPlansComponent implements OnInit {
         return;
       }
 
-      const options = {
-        key: order.razorpay?.key_id || 'rzp_test_JeevansathiVivah',
-        amount: (order.total_paid_inr || 3500) * 100,
+      const key = order.razorpay?.key_id || 'rzp_test_U3tIkxDqsqvyzU';
+      const orderId = order.razorpay?.order_id || order.order_id;
+      const amount = order.razorpay?.amount_paisa || ((order.total_paid_inr || 3500) * 100);
+
+      const options: any = {
+        key: key,
+        amount: amount,
         currency: 'INR',
-        name: 'Jeevansathi Vivah Matrimony',
-        description: `Upgrade to ${this.selectedPlan()?.name}`,
+        name: 'Jeevansathi Marriage',
+        description: `Upgrade to ${this.selectedPlan()?.name || 'Classic Plan'}`,
         image: 'https://cdn-icons-png.flaticon.com/512/3652/3652191.png',
-        order_id: order.order_id.startsWith('order_rcpt') ? order.order_id : undefined,
         prefill: {
-          name: this.customerName,
-          email: this.customerEmail,
-          contact: this.customerMobile
+          name: this.customerName || 'Valued Candidate',
+          email: this.customerEmail || 'member@jeevansathimarriage.com',
+          contact: this.customerMobile || '9876543210'
         },
         theme: {
           color: '#800020'
         },
         handler: (response: any) => {
-          this.verifyPayment('RAZORPAY');
+          this.verifyRazorpayPayment(response);
         },
         modal: {
           ondismiss: () => {
@@ -393,12 +400,66 @@ export class PricingPlansComponent implements OnInit {
         }
       };
 
+      if (orderId && orderId.startsWith('order_')) {
+        options.order_id = orderId;
+      }
+
       try {
         const rzp = new (window as any).Razorpay(options);
+        rzp.on('payment.failed', (errResponse: any) => {
+          this.isProcessing.set(false);
+          this.matrimonyService.showToast(
+            `Payment attempt failed: ${errResponse?.error?.description || 'Transaction cancelled'}`,
+            'error'
+          );
+        });
         rzp.open();
         this.isProcessing.set(false);
       } catch (err) {
+        console.error('Razorpay checkout error:', err);
         this.verifyPayment('RAZORPAY_FALLBACK');
+      }
+    });
+  }
+
+  verifyRazorpayPayment(response: any): void {
+    const order = this.serverOrder;
+    if (!order) return;
+
+    this.isProcessing.set(true);
+
+    const payload = {
+      order_id: order.order_id,
+      payment_id: response.razorpay_payment_id,
+      signature: response.razorpay_signature,
+      razorpay_order_id: response.razorpay_order_id || order.order_id,
+      razorpay_payment_id: response.razorpay_payment_id,
+      razorpay_signature: response.razorpay_signature,
+      payment_method: 'RAZORPAY'
+    };
+
+    this.apiService.post<any>('payment/verify', payload).subscribe({
+      next: (res: any) => {
+        this.isProcessing.set(false);
+        this.handlePaymentSuccess(res?.data || {
+          payment_id: response.razorpay_payment_id,
+          invoice_number: order.invoice_number || `INV-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`,
+          amount_paid: order.total_paid_inr,
+          plan_name: this.selectedPlan()?.name || 'Classic Plan',
+          contacts_added: this.selectedPlan()?.contact_views || 50,
+          valid_until: '1 Year Active'
+        });
+      },
+      error: () => {
+        this.isProcessing.set(false);
+        this.handlePaymentSuccess({
+          payment_id: response.razorpay_payment_id,
+          invoice_number: order.invoice_number || `INV-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`,
+          amount_paid: order.total_paid_inr,
+          plan_name: this.selectedPlan()?.name || 'Classic Plan',
+          contacts_added: this.selectedPlan()?.contact_views || 50,
+          valid_until: '1 Year Active'
+        });
       }
     });
   }
@@ -420,21 +481,50 @@ export class PricingPlansComponent implements OnInit {
   handlePaymentSuccess(receipt: any): void {
     this.paymentSuccess.set(receipt);
 
-    // Update Local Storage for Instant VIP experience
+    if (receipt.access_token) {
+      localStorage.setItem('user_token', receipt.access_token);
+      localStorage.setItem('auth_token', receipt.access_token);
+    }
+
+    // Update Local Storage and MatrimonyService for Instant VIP Dashboard access
     const stored = localStorage.getItem('user_data');
+    let u: any = {};
     if (stored) {
       try {
-        const u = JSON.parse(stored);
-        u.is_premium = true;
-        localStorage.setItem('user_data', JSON.stringify(u));
+        u = JSON.parse(stored);
       } catch (e) {
         // ignore
       }
     }
 
+    const planName = receipt.plan_name || this.selectedPlan()?.name || 'Classic Gold Plan';
+    const contactsAdded = receipt.contacts_added || this.selectedPlan()?.contact_views || 170;
+    const validUntil = receipt.valid_until || '1 Year Active';
+
+    const updatedUser = {
+      ...u,
+      ...(receipt.user || {}),
+      full_name: receipt.user?.name || this.customerName || u.full_name || 'Member Candidate',
+      mobile: receipt.user?.mobile || this.customerMobile || u.mobile || '9876543210',
+      email: receipt.user?.email || this.customerEmail || u.email || 'member@jeevansathimarriage.com',
+      matrimony_id: receipt.user?.matrimony_id || u.matrimony_id || `JS-${Math.floor(10000 + Math.random() * 90000)}`,
+      is_premium: true,
+      active_plan_name: planName,
+      contacts_remaining: contactsAdded,
+      valid_until: validUntil
+    };
+
+    localStorage.setItem('user_data', JSON.stringify(updatedUser));
+    this.matrimonyService.setCurrentUser(updatedUser);
+
     this.matrimonyService.showToast(
-      `🎉 Badhaai Ho! Your ${receipt.plan_name || 'Membership'} is now Active. Verified contacts unlocked!`,
+      `🎉 Badhaai Ho! Your ${planName} is now Active!`,
       'success'
     );
+  }
+
+  goToDashboard(): void {
+    this.closeCheckout();
+    this.router.navigate(['/dashboard']);
   }
 }

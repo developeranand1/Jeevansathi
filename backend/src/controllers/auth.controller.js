@@ -21,9 +21,14 @@ const register = async (req, res) => {
       gender = 'BRIDE',
       date_of_birth,
       religion = 'Hindu',
+      caste = 'Brahmin',
+      sub_caste,
+      gotra,
       mother_tongue = 'Hindi',
       city = 'Delhi',
+      state = 'Delhi NCR',
       highest_education = 'B.Tech',
+      profession = 'Professional',
       employed_in = 'PRIVATE',
       height_cm = 165,
       marital_status = 'NEVER_MARRIED',
@@ -43,7 +48,13 @@ const register = async (req, res) => {
     });
 
     if (existing) {
-      return errorResponse(res, 'User with same username, email or mobile already exists', 'DUPLICATE_USER', 409);
+      if (existing.mobile === mobile.trim()) {
+        return errorResponse(res, 'This mobile number is already registered. Please login.', 'DUPLICATE_MOBILE', 409);
+      }
+      if (existing.email === email.toLowerCase().trim()) {
+        return errorResponse(res, 'This email address is already registered. Please login.', 'DUPLICATE_EMAIL', 409);
+      }
+      return errorResponse(res, 'Username already in use. Please try again.', 'DUPLICATE_USER', 409);
     }
 
     const salt = await bcrypt.genSalt(12);
@@ -79,18 +90,20 @@ const register = async (req, res) => {
       },
       location: {
         country: 'India',
-        state: 'Delhi',
-        city,
+        state: state || 'Delhi NCR',
+        city: city || 'Delhi',
       },
       religion_caste: {
-        religion,
-        mother_tongue,
-        caste: 'General',
+        religion: religion || 'Hindu',
+        mother_tongue: mother_tongue || 'Hindi',
+        caste: caste || 'Brahmin',
+        sub_caste: sub_caste || '',
+        gotra: gotra || '',
       },
       education_career: {
-        highest_education,
-        employed_in,
-        profession: 'Professional',
+        highest_education: highest_education || 'B.Tech',
+        employed_in: employed_in || 'PRIVATE',
+        profession: profession || 'Professional',
       },
       profile_status: 'LIVE',
     });

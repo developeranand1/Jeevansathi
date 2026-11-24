@@ -8,6 +8,7 @@ const Plan = require('../models/Plan');
 
 router.use('/admin', adminRoutes);
 router.use('/auth', authRoutes);
+router.use('/v1/auth', authRoutes);
 router.use('/payment', paymentRoutes);
 
 // Public Plans for Frontend Home Page

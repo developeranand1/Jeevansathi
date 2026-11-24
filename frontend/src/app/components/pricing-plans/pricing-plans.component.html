@@ -93,11 +93,14 @@
           
           <!-- Modal Header -->
           <div class="modal-header bg-maroon text-white py-3 px-4 border-bottom border-warning">
-            <div>
-              <h5 class="modal-title font-serif fw-bold mb-0">
-                <i class="bi bi-shield-lock-fill text-warning me-2"></i> Secure Matrimony Payment Gateway
-              </h5>
-              <small class="text-white-50">Instant Activation &bull; Direct Contact Access</small>
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-gem-fill text-warning fs-4"></i>
+              <div>
+                <h5 class="modal-title font-serif fw-bold mb-0 text-white">
+                  Jeevansathi Marriage
+                </h5>
+                <small class="text-white-50">Direct Online Payment &bull; Instant VIP Upgrade</small>
+              </div>
             </div>
             <button type="button" class="btn-close btn-close-white" (click)="closeCheckout()"></button>
           </div>
@@ -136,9 +139,12 @@
                   </div>
                 </div>
 
-                <div class="d-flex justify-content-center gap-2">
-                  <button (click)="closeCheckout()" class="btn btn-royal-gold px-4 py-2">
-                    <i class="bi bi-search-heart me-1"></i> Start Viewing Contacts
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <button (click)="goToDashboard()" class="btn btn-royal-gold px-4 py-2 fw-bold shadow-sm">
+                    <i class="bi bi-speedometer2 me-1"></i> Go to Dashboard &amp; View Plan &rarr;
+                  </button>
+                  <button (click)="closeCheckout()" class="btn btn-outline-secondary px-3 py-2">
+                    Close
                   </button>
                 </div>
               </div>
@@ -194,103 +200,66 @@
                 <div class="col-md-7">
                   <div class="card border-0 shadow-sm rounded-3 p-3 bg-white h-100">
                     
-                    <!-- Candidate Details -->
-                    <h6 class="fw-bold text-dark mb-2">
-                      <i class="bi bi-person-circle text-gold me-1"></i> Candidate / Family Details
-                    </h6>
+                    <!-- Candidate Details & Instant Account Registration -->
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                      <h6 class="fw-bold text-dark mb-0">
+                        <i class="bi bi-person-circle text-gold me-1"></i> Candidate Registration Details
+                      </h6>
+                      <span class="badge bg-gold text-dark font-size-xs">Instant Account Setup</span>
+                    </div>
+                    <p class="text-muted small mb-3">Provide candidate name, mobile, email and password for immediate account setup &amp; VIP activation.</p>
+
                     <div class="row g-2 mb-3">
                       <div class="col-sm-6">
-                        <label class="form-label font-size-xs text-muted mb-0">Full Name</label>
-                        <input type="text" class="form-control form-control-sm" [(ngModel)]="customerName" placeholder="Candidate Name">
+                        <label class="form-label font-size-xs text-muted mb-0 fw-semibold">Candidate Full Name *</label>
+                        <input type="text" class="form-control form-control-sm" [(ngModel)]="customerName" placeholder="Full Name">
                       </div>
                       <div class="col-sm-6">
-                        <label class="form-label font-size-xs text-muted mb-0">Mobile Number (WhatsApp)</label>
-                        <input type="text" class="form-control form-control-sm" [(ngModel)]="customerMobile" placeholder="10-digit Mobile">
+                        <label class="form-label font-size-xs text-muted mb-0 fw-semibold">Mobile Number (WhatsApp) *</label>
+                        <input type="tel" class="form-control form-control-sm" [(ngModel)]="customerMobile" placeholder="10-digit Mobile">
+                      </div>
+                      <div class="col-sm-6">
+                        <label class="form-label font-size-xs text-muted mb-0 fw-semibold">Email Address *</label>
+                        <input type="email" class="form-control form-control-sm" [(ngModel)]="customerEmail" placeholder="name@example.com">
+                      </div>
+                      <div class="col-sm-6">
+                        <label class="form-label font-size-xs text-muted mb-0 fw-semibold">Account Password *</label>
+                        <input type="password" class="form-control form-control-sm" [(ngModel)]="customerPassword" placeholder="Create Password">
                       </div>
                     </div>
 
-                    <!-- Payment Method Tabs -->
-                    <h6 class="fw-bold text-dark mb-2">
-                      <i class="bi bi-credit-card-2-front text-gold me-1"></i> Select Payment Mode
-                    </h6>
-
-                    <ul class="nav nav-pills nav-fill mb-3 bg-light p-1 rounded-3 small">
-                      <li class="nav-item">
-                        <button type="button" class="nav-link py-2" [class.active]="activePaymentTab() === 'upi'" (click)="activePaymentTab.set('upi')">
-                          <i class="bi bi-qr-code me-1"></i> UPI / QR Code
-                        </button>
-                      </li>
-                      <li class="nav-item">
-                        <button type="button" class="nav-link py-2" [class.active]="activePaymentTab() === 'razorpay'" (click)="activePaymentTab.set('razorpay')">
-                          <i class="bi bi-credit-card me-1"></i> Razorpay / Cards
-                        </button>
-                      </li>
-                    </ul>
-
-                    <!-- Tab 1: UPI & Dynamic QR Code -->
-                    @if (activePaymentTab() === 'upi') {
-                      <div class="text-center p-2 border rounded-3 bg-light">
-                        <div class="mb-2">
-                          <span class="badge bg-success-subtle text-success small px-2 py-1">
-                            <i class="bi bi-lightning-charge-fill me-1"></i> Instant 0% Convenience Fee
+                    <!-- Direct Razorpay Online Gateway Box (No QR Code) -->
+                    <div class="p-3 border rounded-3 bg-white text-center shadow-sm">
+                      <div class="mb-3">
+                        <div class="d-inline-flex p-3 rounded-circle bg-danger-subtle text-maroon mb-2">
+                          <i class="bi bi-shield-lock-fill fs-3 text-maroon"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1 text-dark">Razorpay Official Online Gateway</h6>
+                        <p class="text-muted small mb-2">Pay via UPI (GPay/PhonePe/Paytm), Cards &amp; NetBanking (All Indian Banks)</p>
+                        <div class="d-flex justify-content-center gap-2 mb-2">
+                          <span class="badge bg-success-subtle text-success small">
+                            <i class="bi bi-shield-check me-1"></i> 256-Bit SSL Encrypted
+                          </span>
+                          <span class="badge bg-secondary-subtle text-dark small">
+                            <i class="bi bi-patch-check-fill text-primary me-1"></i> Razorpay Test Mode
                           </span>
                         </div>
+                      </div>
 
-                        <!-- Dynamic QR Code -->
-                        @if (serverOrder?.upi?.qr_code) {
-                          <div class="qr-code-box mx-auto my-2 p-2 bg-white rounded shadow-sm d-inline-block">
-                            <img [src]="serverOrder.upi.qr_code" alt="UPI QR Code" style="width: 170px; height: 170px;" />
-                          </div>
+                      <button type="button" class="btn btn-maroon w-100 py-2.5 shadow fw-bold" [disabled]="isProcessing()" (click)="payWithRazorpay()">
+                        @if (isProcessing()) {
+                          <span class="spinner-border spinner-border-sm me-1"></span> Connecting Gateway...
+                        } @else {
+                          <i class="bi bi-lock-fill me-1"></i> Pay ₹{{ (serverOrder?.total_paid_inr || ((selectedPlan()?.price_inr || 0) * 1.18)) | number:'1.0-0' }} with Razorpay
                         }
+                      </button>
 
-                        <div class="small text-muted mb-1">Scan using any UPI App (GPay, PhonePe, Paytm, BHIM)</div>
-                        <div class="d-flex justify-content-center align-items-center gap-2 mb-2 font-monospace small">
-                          <span class="badge bg-secondary-subtle text-dark">UPI ID: vivahmatrimony&#64;upi</span>
-                        </div>
-
-                        <!-- Mobile UPI Deep-link App Buttons -->
-                        <div class="d-flex gap-2 justify-content-center mb-3">
-                          <a [href]="serverOrder?.upi?.intent_url || '#'" class="btn btn-sm btn-outline-dark px-2 py-1 small">
-                            <i class="bi bi-phone me-1"></i> Open in GPay / PhonePe
-                          </a>
-                        </div>
-
-                        <div class="input-group input-group-sm mb-2">
-                          <input type="text" class="form-control" [(ngModel)]="upiRefNumber" placeholder="Enter UPI UTR / Ref Number (Optional)">
-                          <button class="btn btn-maroon px-3" [disabled]="isProcessing()" (click)="verifyPayment('UPI')">
-                            @if (isProcessing()) {
-                              <span class="spinner-border spinner-border-sm me-1"></span>
-                            }
-                            <i class="bi bi-check-circle me-1"></i> Verify & Activate Plan
-                          </button>
-                        </div>
-                      </div>
-                    }
-
-                    <!-- Tab 2: Razorpay Online Gateway -->
-                    @if (activePaymentTab() === 'razorpay') {
-                      <div class="p-3 border rounded-3 bg-light text-center">
-                        <div class="mb-3">
-                          <i class="bi bi-credit-card-2-back display-6 text-maroon"></i>
-                          <h6 class="fw-bold mt-2 mb-1">Razorpay Online Gateway</h6>
-                          <p class="text-muted small mb-0">Pay with Debit Cards, Credit Cards, NetBanking (All Indian Banks), and Digital Wallets.</p>
-                        </div>
-
-                        <button type="button" class="btn btn-maroon w-100 py-2 shadow-sm fw-bold" [disabled]="isProcessing()" (click)="payWithRazorpay()">
-                          @if (isProcessing()) {
-                            <span class="spinner-border spinner-border-sm me-1"></span> Processing Gateway...
-                          } @else {
-                            <i class="bi bi-lock-fill me-1"></i> Pay ₹{{ (serverOrder?.total_paid_inr || ((selectedPlan()?.price_inr || 0) * 1.18)) | number:'1.0-0' }} with Razorpay
-                          }
+                      <div class="mt-3 pt-2 border-top text-center">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="isProcessing()" (click)="verifyPayment('SIMULATED_TEST')">
+                          <i class="bi bi-check2-circle text-success me-1"></i> Quick Test Payment (Instant Demo Activation)
                         </button>
-
-                        <div class="mt-2 text-center">
-                          <button type="button" class="btn btn-link btn-sm text-secondary text-decoration-none" (click)="verifyPayment('SIMULATED_SUCCESS')">
-                            <i class="bi bi-check2-all me-1"></i> Quick Test Payment (Instant Demo Activation)
-                          </button>
-                        </div>
                       </div>
-                    }
+                    </div>
 
                   </div>
                 </div>

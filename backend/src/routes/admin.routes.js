@@ -12,6 +12,7 @@ const usersController = require('../controllers/admin/users.controller');
 const kycController = require('../controllers/admin/kyc.controller');
 const plansController = require('../controllers/admin/plans.controller');
 const kundliController = require('../controllers/kundli.controller');
+const paymentsController = require('../controllers/admin/payments.controller');
 
 // ==========================================
 // 1. Direct Single-Step Admin Login (2FA Removed)
@@ -68,5 +69,10 @@ router.delete('/plans/:plan_id', allow('SUPER_ADMIN', 'ADMIN'), plansController.
 // ==========================================
 router.post('/kundli/match', kundliController.matchKundli);
 router.get('/kundli/matches', kundliController.getMatchesHistory);
+
+// ==========================================
+// 9. Payment Transactions & Memberships
+// ==========================================
+router.get('/payments', paymentsController.getPayments);
 
 module.exports = router;

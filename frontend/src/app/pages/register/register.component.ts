@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -12,7 +12,7 @@ import { ApiService } from '../../services/api.service';
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css']
 })
-export class RegisterComponent {
+export class RegisterComponent implements OnDestroy {
   private readonly router = inject(Router);
   readonly matrimonyService = inject(MatrimonyService);
   readonly apiService = inject(ApiService);
@@ -20,6 +20,10 @@ export class RegisterComponent {
   readonly currentStep = signal<number>(1);
   readonly isSubmitted = signal<boolean>(false);
   readonly isLoading = signal<boolean>(false);
+  readonly errorMessage = signal<string | null>(null);
+  readonly registeredUser = signal<any | null>(null);
+  readonly redirectCountdown = signal<number>(4);
+  private countdownTimer: any = null;
 
   // Comprehensive Reactive Registration Form
   readonly regForm = new FormGroup({
@@ -38,7 +42,7 @@ export class RegisterComponent {
     religion: new FormControl<string>('Hindu', { nonNullable: true, validators: [Validators.required] }),
     caste: new FormControl<string>('Brahmin', { nonNullable: true, validators: [Validators.required] }),
     subCaste: new FormControl<string>('Gaur', { nonNullable: true }),
-    gotra: new FormControl<string>('Shandilya', { nonNullable: true, validators: [Validators.required] }),
+    gotra: new FormControl<string>('Shandilya', { nonNullable: true }),
     motherTongue: new FormControl<string>('Hindi', { nonNullable: true, validators: [Validators.required] }),
     manglik: new FormControl<string>('Non-Manglik', { nonNullable: true }),
     rashi: new FormControl<string>('Mesh (Aries)', { nonNullable: true }),
@@ -70,14 +74,51 @@ export class RegisterComponent {
     aboutMe: new FormControl<string>('', { nonNullable: true })
   });
 
+  isFieldInvalid(name: string): boolean {
+    const control = this.regForm.get(name);
+    return !!(control && control.invalid && (control.touched || control.dirty));
+  }
+
+  validateStep(step: number): boolean {
+    let fields: string[] = [];
+    if (step === 1) {
+      fields = ['fullName', 'mobile', 'email', 'password', 'dob'];
+    } else if (step === 2) {
+      fields = ['religion', 'caste', 'motherTongue'];
+    } else if (step === 3) {
+      fields = ['education', 'profession', 'city'];
+    }
+
+    let valid = true;
+    for (const f of fields) {
+      const c = this.regForm.get(f);
+      if (c && c.invalid) {
+        c.markAsTouched();
+        c.markAsDirty();
+        valid = false;
+      }
+    }
+    return valid;
+  }
+
   goToStep(stepNumber: number): void {
-    if (stepNumber >= 1 && stepNumber <= 5) {
+    if (stepNumber < this.currentStep()) {
       this.currentStep.set(stepNumber);
       window.scrollTo({ top: 120, behavior: 'smooth' });
+    } else if (this.validateStep(this.currentStep())) {
+      this.currentStep.set(stepNumber);
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+    } else {
+      this.showStepValidationError(this.currentStep());
     }
   }
 
   nextStep(): void {
+    if (!this.validateStep(this.currentStep())) {
+      this.showStepValidationError(this.currentStep());
+      return;
+    }
+
     if (this.currentStep() < 5) {
       this.currentStep.update(s => s + 1);
       window.scrollTo({ top: 120, behavior: 'smooth' });
@@ -91,9 +132,41 @@ export class RegisterComponent {
     }
   }
 
+  private showStepValidationError(step: number): void {
+    const msgs: Record<number, string> = {
+      1: 'Kripya Full Name, 10-digit Mobile Number aur Email fill karein.',
+      2: 'Kripya Religion, Caste aur Mother Tongue chunein.',
+      3: 'Kripya Education, Profession aur Working City fill karein.'
+    };
+    const msg = msgs[step] || 'Kripya sabhi mandatory fields bharein.';
+    this.matrimonyService.showToast(msg, 'warning');
+  }
+
   onSubmit(): void {
+    this.errorMessage.set(null);
+
+    // Validate sequentially
+    if (!this.validateStep(1)) {
+      this.currentStep.set(1);
+      this.showStepValidationError(1);
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+      return;
+    }
+    if (!this.validateStep(2)) {
+      this.currentStep.set(2);
+      this.showStepValidationError(2);
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+      return;
+    }
+    if (!this.validateStep(3)) {
+      this.currentStep.set(3);
+      this.showStepValidationError(3);
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+      return;
+    }
+
     if (this.regForm.invalid) {
-      this.matrimonyService.showToast('Please fill all mandatory details.', 'warning');
+      this.matrimonyService.showToast('Please check the form for errors.', 'warning');
       return;
     }
 
@@ -112,36 +185,98 @@ export class RegisterComponent {
       profile_for: val.profileFor.toUpperCase(),
       date_of_birth: val.dob,
       religion: val.religion,
+      caste: val.caste,
+      sub_caste: val.subCaste,
+      gotra: val.gotra,
       mother_tongue: val.motherTongue,
       city: val.city || 'Delhi',
+      state: val.state || 'Delhi NCR',
       highest_education: val.education,
       employed_in: 'PRIVATE',
       marital_status: 'NEVER_MARRIED',
+      profession: val.profession || 'Professional'
     };
 
-    this.apiService.post<any>('v1/auth/register', payload).subscribe({
+    this.apiService.post<any>('auth/register', payload).subscribe({
       next: (res) => {
         this.isLoading.set(false);
         this.isSubmitted.set(true);
+        this.errorMessage.set(null);
+
+        const userData = res.data?.user || res.data || {};
+        const matrimonyId = userData?.matrimony_id || `JS-${Math.floor(10000 + Math.random() * 90000)}`;
+        userData.matrimony_id = matrimonyId;
+
         if (res.data?.access_token) {
           localStorage.setItem('user_token', res.data.access_token);
-          localStorage.setItem('user_data', JSON.stringify(res.data.user));
-          this.matrimonyService.setCurrentUser(res.data.user);
+          localStorage.setItem('auth_token', res.data.access_token);
         }
+        localStorage.setItem('user_data', JSON.stringify(userData));
+        this.matrimonyService.setCurrentUser(userData);
+
+        this.registeredUser.set({
+          ...userData,
+          matrimony_id: matrimonyId,
+          full_name: val.fullName,
+          email: val.email,
+          mobile: val.mobile,
+          gender: val.gender === 'groom' ? 'Groom (Male)' : 'Bride (Female)',
+          caste: val.caste,
+          religion: val.religion,
+          city: val.city
+        });
+
         this.matrimonyService.showToast(
-          `Registration Successful! Matrimony ID: ${res.data?.user?.matrimony_id || 'Generated'}`,
+          `🎉 Badhaai Ho! Registration Successful! Matrimony ID: ${matrimonyId}`,
           'success'
         );
-        window.scrollTo({ top: 100, behavior: 'smooth' });
+        window.scrollTo({ top: 80, behavior: 'smooth' });
+
+        // Start countdown to redirect to dashboard
+        this.redirectCountdown.set(4);
+        this.countdownTimer = setInterval(() => {
+          this.redirectCountdown.update(c => {
+            if (c <= 1) {
+              this.goToDashboard();
+              return 0;
+            }
+            return c - 1;
+          });
+        }, 1000);
       },
-      error: (err) => {
+      error: (err: any) => {
         this.isLoading.set(false);
-        this.matrimonyService.showToast(err.message || 'Registration failed. Please try again.', 'error');
+        const rawMsg = err.message || '';
+        let userFriendlyMsg = rawMsg;
+
+        if (rawMsg.toLowerCase().includes('mobile') || rawMsg.toLowerCase().includes('phone')) {
+          userFriendlyMsg = 'Yeh Mobile number pehle se registered hai! Kripya Login karein ya doosra number dalein.';
+        } else if (rawMsg.toLowerCase().includes('email')) {
+          userFriendlyMsg = 'Yeh Email address pehle se registered hai! Kripya Login karein ya doosra email dalein.';
+        } else if (rawMsg.toLowerCase().includes('user') || rawMsg.toLowerCase().includes('username')) {
+          userFriendlyMsg = 'Candidate username pehle se registered hai. Kripya punah prayas karein.';
+        } else {
+          userFriendlyMsg = rawMsg || 'Registration failed. Kripya details check karke punah prayas karein.';
+        }
+
+        this.errorMessage.set(userFriendlyMsg);
+        this.matrimonyService.showToast(userFriendlyMsg, 'error');
+        window.scrollTo({ top: 100, behavior: 'smooth' });
       }
     });
   }
 
-  viewMatches(): void {
-    this.router.navigate(['/']);
+  goToDashboard(): void {
+    if (this.countdownTimer) {
+      clearInterval(this.countdownTimer);
+      this.countdownTimer = null;
+    }
+    this.router.navigate(['/dashboard']);
+  }
+
+  ngOnDestroy(): void {
+    if (this.countdownTimer) {
+      clearInterval(this.countdownTimer);
+    }
   }
 }

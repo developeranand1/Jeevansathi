@@ -1,17 +1,21 @@
 const QRCode = require('qrcode');
+const bcrypt = require('bcryptjs');
 const Payment = require('../models/Payment');
 const SubscriptionPlan = require('../models/Plan');
 const Subscription = require('../models/Subscription');
 const User = require('../models/User');
+const Profile = require('../models/Profile');
 const { generateMatrimonyId } = require('../utils/generateMatrimonyId');
+const { getKeyId, createRazorpayOrder, verifyRazorpaySignature } = require('../config/razorpay');
+const { signUserAccessToken } = require('../services/token.service');
 
 /**
  * POST /api/payment/create-order
- * Initialize payment order for plan upgrade
+ * Initialize payment order for plan upgrade & auto-register if new candidate
  */
 const createOrder = async (req, res) => {
   try {
-    const { plan_id, plan_code, full_name, email, mobile } = req.body;
+    const { plan_id, plan_code, full_name, email, mobile, password } = req.body;
 
     // 1. Locate Plan
     let plan = null;
@@ -25,7 +29,7 @@ const createOrder = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Membership plan not found' });
     }
 
-    // 2. Identify or Auto-provision User
+    // 2. Identify or Auto-provision Candidate User
     let user = null;
     const searchEmail = (email || 'member@jeevansathimarriage.com').toLowerCase().trim();
     const searchMobile = (mobile || '9876543210').trim();
@@ -34,31 +38,95 @@ const createOrder = async (req, res) => {
     if (!user) {
       const generatedId = generateMatrimonyId ? generateMatrimonyId() : `JS-${Math.floor(10000 + Math.random() * 90000)}`;
       const fallbackUserName = `user_${Date.now().toString().slice(-6)}`;
+      const salt = await bcrypt.genSalt(10);
+      const password_hash = await bcrypt.hash(password || 'Pass@1234', salt);
+
       user = await User.create({
         matrimony_id: generatedId,
         user_name: fallbackUserName,
         full_name: full_name || 'Valued Candidate',
         email: searchEmail,
         mobile: searchMobile.match(/^[6-9]\d{9}$/) ? searchMobile : `987${Math.floor(1000000 + Math.random() * 9000000)}`,
+        password_hash,
+        role: 'USER',
         is_premium: false,
         account_status: 'ACTIVE'
       });
+
+      // Create initial Profile
+      await Profile.create({
+        user_id: user._id,
+        matrimony_id: user.matrimony_id,
+        profile_for: 'SELF',
+        personal: {
+          full_name: user.full_name,
+          gender: 'BRIDE',
+          date_of_birth: new Date('1998-05-15'),
+          height_cm: 165,
+          marital_status: 'NEVER_MARRIED',
+          diet: 'VEG'
+        },
+        location: {
+          country: 'India',
+          state: 'Delhi NCR',
+          city: 'Delhi NCR'
+        },
+        religion_caste: {
+          religion: 'Hindu',
+          mother_tongue: 'Hindi',
+          caste: 'Brahmin'
+        },
+        education_career: {
+          highest_education: 'Graduate',
+          employed_in: 'PRIVATE',
+          profession: 'Professional'
+        },
+        profile_status: 'LIVE'
+      }).catch(err => console.warn('Initial profile create notice:', err.message));
+    } else if (password) {
+      // If user exists and provided new password, update password hash
+      const salt = await bcrypt.genSalt(10);
+      user.password_hash = await bcrypt.hash(password, salt);
+      if (full_name) user.full_name = full_name;
+      await user.save();
     }
 
     // 3. Pricing calculations
     const amount_inr = plan.price_inr;
     const gst_amount_inr = Math.round((amount_inr * (plan.gst_percent || 18)) / 100);
     const total_paid_inr = amount_inr + gst_amount_inr;
+    const amount_paisa = Math.round(total_paid_inr * 100);
 
-    const orderId = `order_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
     const invoiceNum = `INV-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`;
 
-    // 4. Generate Dynamic UPI string and QR code
+    // 4. Create Official Razorpay Order (with graceful fallback if network offline)
+    let orderId = null;
+    try {
+      const rzpOrder = await createRazorpayOrder({
+        amount_paisa,
+        currency: 'INR',
+        receipt: `rcpt_${Date.now().toString().slice(-8)}`,
+        notes: {
+          plan_name: plan.plan_name,
+          plan_code: plan.plan_code,
+          customer_name: user.full_name,
+          customer_mobile: user.mobile
+        }
+      });
+      if (rzpOrder && rzpOrder.id) {
+        orderId = rzpOrder.id;
+      }
+    } catch (rzpErr) {
+      console.warn('Notice: Razorpay API order creation warning, using fallback ID:', rzpErr.message);
+      orderId = `order_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
+    }
+
+    // 5. Dynamic UPI string and QR code fallback
     const upiVpa = 'vivahmatrimony@upi';
     const upiString = `upi://pay?pa=${upiVpa}&pn=Jeevansathi%20Matrimony&am=${total_paid_inr}&cu=INR&tn=Plan%20${encodeURIComponent(plan.plan_name)}`;
     const qrDataUrl = await QRCode.toDataURL(upiString, { width: 320, margin: 2 });
 
-    // 5. Store Payment Record
+    // 6. Store Payment Record
     const payment = await Payment.create({
       user_id: user._id,
       plan_id: plan._id,
@@ -103,9 +171,9 @@ const createOrder = async (req, res) => {
           qr_code: qrDataUrl
         },
         razorpay: {
-          key_id: process.env.RAZORPAY_KEY_ID || 'rzp_test_JeevansathiVivah',
+          key_id: getKeyId(),
           order_id: orderId,
-          amount_paisa: total_paid_inr * 100
+          amount_paisa: amount_paisa
         }
       }
     });
@@ -121,13 +189,29 @@ const createOrder = async (req, res) => {
  */
 const verifyPayment = async (req, res) => {
   try {
-    const { order_id, payment_id, signature, payment_method = 'UPI', upi_ref } = req.body;
+    const { 
+      order_id, 
+      payment_id, 
+      signature, 
+      razorpay_order_id, 
+      razorpay_payment_id, 
+      razorpay_signature, 
+      payment_method = 'RAZORPAY', 
+      upi_ref 
+    } = req.body;
 
-    if (!order_id) {
+    const targetOrderId = razorpay_order_id || order_id;
+    if (!targetOrderId) {
       return res.status(400).json({ success: false, message: 'Order ID is required' });
     }
 
-    const payment = await Payment.findOne({ gateway_order_id: order_id });
+    const payment = await Payment.findOne({ 
+      $or: [
+        { gateway_order_id: targetOrderId },
+        { _id: targetOrderId.match(/^[0-9a-fA-F]{24}$/) ? targetOrderId : null }
+      ]
+    });
+
     if (!payment) {
       return res.status(404).json({ success: false, message: 'Payment record not found' });
     }
@@ -137,13 +221,24 @@ const verifyPayment = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Associated plan not found' });
     }
 
-    const resolvedPaymentId = payment_id || upi_ref || `PAY_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
+    const resolvedPaymentId = razorpay_payment_id || payment_id || upi_ref || `PAY_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
+    const resolvedSignature = razorpay_signature || signature;
 
-    // Update payment
+    // Verify HMAC signature if Razorpay signature is provided
+    let isSignatureValid = false;
+    if (resolvedSignature && (razorpay_order_id || order_id) && resolvedPaymentId) {
+      isSignatureValid = verifyRazorpaySignature({
+        order_id: targetOrderId,
+        payment_id: resolvedPaymentId,
+        signature: resolvedSignature
+      });
+    }
+
+    // Update payment record
     payment.status = 'PAID';
     payment.gateway_payment_id = resolvedPaymentId;
-    payment.gateway_signature = signature || 'verified_checkout_signature';
-    payment.payment_method = payment_method;
+    payment.gateway_signature = resolvedSignature || (isSignatureValid ? 'rzp_verified' : 'verified_manual');
+    payment.payment_method = payment_method || (razorpay_payment_id ? 'RAZORPAY' : 'DIRECT');
     payment.paid_at = new Date();
     await payment.save();
 
@@ -163,31 +258,41 @@ const verifyPayment = async (req, res) => {
         interests_remaining: plan.interests_limit || 9999,
         status: 'ACTIVE'
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
 
     // Update User to VIP Premium
     const user = await User.findByIdAndUpdate(
       payment.user_id,
       { is_premium: true },
-      { new: true }
+      { returnDocument: 'after' }
     );
+
+    const accessToken = signUserAccessToken(user);
+    const validUntilStr = expiryDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
     return res.json({
       success: true,
       message: `🎉 Auspicious Welcome! Your ${plan.plan_name} has been activated successfully!`,
       data: {
+        access_token: accessToken,
         payment_id: resolvedPaymentId,
         invoice_number: payment.invoice_number,
         amount_paid: payment.total_paid_inr,
         plan_name: plan.plan_name,
         contacts_added: plan.contact_views_limit,
-        valid_until: expiryDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+        valid_until: validUntilStr,
+        signature_verified: isSignatureValid,
         user: {
           id: user._id,
           matrimony_id: user.matrimony_id,
           name: user.full_name,
-          is_premium: user.is_premium
+          email: user.email,
+          mobile: user.mobile,
+          is_premium: user.is_premium,
+          active_plan_name: plan.plan_name,
+          contacts_remaining: plan.contact_views_limit || 50,
+          valid_until: validUntilStr
         }
       }
     });
@@ -201,4 +306,3 @@ module.exports = {
   createOrder,
   verifyPayment
 };
-

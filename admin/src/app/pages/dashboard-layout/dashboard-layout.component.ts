@@ -69,6 +69,13 @@ import { ToastService } from '../../services/toast.service';
             </li>
 
             <li class="nav-item">
+              <a routerLink="/payments" routerLinkActive="active-royal-link" class="nav-link py-2 px-2 text-white-50 d-flex align-items-center rounded-2">
+                <div class="nav-icon-wrap"><i class="bi bi-credit-card-2-front-fill text-gold"></i></div>
+                <span *ngIf="!isCollapsed()" class="nav-label ms-2 font-sans">Payments &amp; Orders</span>
+              </a>
+            </li>
+
+            <li class="nav-item">
               <a routerLink="/users" routerLinkActive="active-royal-link" class="nav-link py-2 px-2 text-white-50 d-flex align-items-center rounded-2">
                 <div class="nav-icon-wrap"><i class="bi bi-people-fill"></i></div>
                 <span *ngIf="!isCollapsed()" class="nav-label ms-2 font-sans">User Management</span>
