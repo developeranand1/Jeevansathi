@@ -90,7 +90,7 @@ export class FaqComponent {
       id: 10,
       category: 'safety',
       question: 'What should I do if I encounter a suspicious profile or financial request?',
-      answer: 'Never transfer money, loan funds, or send expensive gifts to anyone you meet on any matrimonial site. If any profile solicits money or behaves inappropriately, click "Report Profile" on their biodata card or contact our Grievance Officer immediately on 1800-848-2424.',
+      answer: 'Never transfer money, loan funds, or send expensive gifts to anyone you meet on any matrimonial site. If any profile solicits money or behaves inappropriately, click "Report Profile" on their biodata card or contact our Grievance Officer immediately on +91 8318040281.',
       isOpen: false
     }
   ]);

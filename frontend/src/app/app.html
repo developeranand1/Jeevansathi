@@ -33,3 +33,16 @@
     </div>
   }
 </div>
+
+<!-- Floating Scroll-To-Top Button -->
+@if (showScrollTop()) {
+  <button
+    type="button"
+    class="floating-scroll-top-btn shadow-lg"
+    (click)="scrollToTop()"
+    aria-label="Scroll to top"
+    title="Scroll to Top"
+  >
+    <i class="bi bi-arrow-up-short fs-3"></i>
+  </button>
+}

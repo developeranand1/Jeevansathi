@@ -1,3 +1,27 @@
 .main-content-area {
   min-height: 80vh;
 }
+
+.floating-scroll-top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7A0C1E 0%, #500713 100%);
+  border: 2px solid #D4AF37;
+  color: #FFE494;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1035;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.floating-scroll-top-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(122, 12, 30, 0.35);
+  color: #FFFFFF;
+}

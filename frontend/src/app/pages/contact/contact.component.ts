@@ -26,16 +26,16 @@ export class ContactComponent {
   // Office Details
   readonly officeAddress = {
     title: 'Jeevansathi Marriage Official Head Office',
-    street: 'B164/2 Awas Vikas Colony',
-    city: 'Moradabad / Delhi NCR',
-    state: 'Uttar Pradesh - 244001',
+    street: 'R94Q+867, G3/58, Rail Vihar Colony Phase 1',
+    city: 'Chargawa, Gorakhpur',
+    state: 'Uttar Pradesh',
     country: 'India',
-    tollFree: '1800-848-2424',
-    phone: '+91 98765 43210',
-    whatsapp: '+91 98765 43210',
+    tollFree: '+91 8318040281',
+    phone: '+91 8318040281',
+    whatsapp: '+91 8318040281',
     email: 'helpline@jeevansathimarriage.com',
     hours: 'Monday to Sunday: 9:00 AM - 9:00 PM IST',
-    mapQuery: 'Awas+Vikas+Colony+Moradabad+Uttar+Pradesh'
+    mapQuery: 'R94Q+867,+G3/58,+Rail+Vihar+Colony+Phase+1,+Chargawa,+Gorakhpur,+Uttar+Pradesh'
   };
 
   onSubmit(): void {
