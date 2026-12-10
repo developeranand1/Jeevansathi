@@ -192,6 +192,16 @@
   font-size: 0.8rem;
 }
 
-.qr-code-box img {
-  border: 1px solid #dee2e6;
+.qr-code-box img.upi-qr-img {
+  border: 1px solid #e2e8f0;
+  max-width: 220px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 575.98px) {
+  .qr-code-box img.upi-qr-img {
+    max-width: 190px;
+  }
 }

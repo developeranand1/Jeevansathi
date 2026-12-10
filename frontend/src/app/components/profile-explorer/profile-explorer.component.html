@@ -13,30 +13,30 @@
       </p>
 
       <!-- Gender Tabs (All, Brides, Grooms) -->
-      <div class="d-inline-flex p-1 bg-white rounded-pill shadow-sm border border-light mt-2">
+      <div class="d-inline-flex flex-wrap justify-content-center p-1 bg-white rounded-pill shadow-sm border border-light mt-2 gap-1 gender-tabs-bar">
         <button
           type="button"
-          class="btn btn-tab rounded-pill px-4"
+          class="btn btn-tab rounded-pill"
           [class.active]="filterForm.get('gender')?.value === 'all'"
           (click)="setGenderTab('all')"
         >
-          <i class="bi bi-grid-fill me-1"></i> All Matches ({{ matrimonyService.profiles().length }})
+          <i class="bi bi-grid-fill me-1"></i>All ({{ matrimonyService.profiles().length }})
         </button>
         <button
           type="button"
-          class="btn btn-tab rounded-pill px-4"
+          class="btn btn-tab rounded-pill"
           [class.active]="filterForm.get('gender')?.value === 'bride'"
           (click)="setGenderTab('bride')"
         >
-          <i class="bi bi-gender-female me-1 text-danger"></i> Brides (Female)
+          <i class="bi bi-gender-female me-1 text-danger"></i>Brides
         </button>
         <button
           type="button"
-          class="btn btn-tab rounded-pill px-4"
+          class="btn btn-tab rounded-pill"
           [class.active]="filterForm.get('gender')?.value === 'groom'"
           (click)="setGenderTab('groom')"
         >
-          <i class="bi bi-gender-male me-1 text-primary"></i> Grooms (Male)
+          <i class="bi bi-gender-male me-1 text-primary"></i>Grooms
         </button>
       </div>
     </div>

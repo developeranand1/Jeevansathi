@@ -91,10 +91,10 @@ const createOrder = async (req, res) => {
       await user.save();
     }
 
-    // 3. Pricing calculations
+    // 3. Pricing calculations (No GST added)
     const amount_inr = plan.price_inr;
-    const gst_amount_inr = Math.round((amount_inr * (plan.gst_percent || 18)) / 100);
-    const total_paid_inr = amount_inr + gst_amount_inr;
+    const gst_amount_inr = 0;
+    const total_paid_inr = amount_inr;
     const amount_paisa = Math.round(total_paid_inr * 100);
 
     const invoiceNum = `INV-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`;

@@ -10,7 +10,7 @@
         Jeevansathi Classic Membership Packages
       </h3>
       <p class="text-white-50 max-w-700 mx-auto small">
-        Transparent, auspicious and family-oriented matrimonial packages. Directly view verified WhatsApp & phone contacts, send unlimited interests, and find your ideal life partner.
+        Transparent, auspicious and family-oriented matrimonial packages (Zero GST). Select any plan to view full details, scan UPI QR, and auto-send confirmation on WhatsApp.
       </p>
     </div>
 
@@ -54,7 +54,7 @@
                 }
               </ul>
 
-              <!-- Upgrade / Pay Button -->
+              <!-- View Plan Details & Pay Button (Opens Detail Page, No Popup) -->
               <button
                 type="button"
                 class="btn w-100 py-2 fw-bold btn-plan-action shadow-sm mt-auto"
@@ -78,206 +78,10 @@
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-center gap-3 small text-white-50">
         <span><i class="bi bi-shield-check text-success me-1"></i> 100% Verified Candidates</span>
-        <span><i class="bi bi-lock-fill text-warning me-1"></i> 256-Bit Secure Payments</span>
+        <span><i class="bi bi-lock-fill text-warning me-1"></i> Zero GST &bull; Direct UPI</span>
         <a href="tel:+918318040281" class="text-warning text-decoration-none fw-bold"><i class="bi bi-headset text-info me-1"></i> Helpline: +91 8318040281</a>
       </div>
     </div>
 
   </div>
-
-  <!-- PAYMENT GATEWAY CHECKOUT MODAL -->
-  @if (isCheckoutOpen()) {
-    <div class="modal d-block bg-dark bg-opacity-75 animate-fade-in" tabindex="-1" style="z-index: 1060;">
-      <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
-          
-          <!-- Modal Header -->
-          <div class="modal-header bg-maroon text-white py-3 px-4 border-bottom border-warning">
-            <div class="d-flex align-items-center gap-2">
-              <i class="bi bi-gem-fill text-warning fs-4"></i>
-              <div>
-                <h5 class="modal-title font-serif fw-bold mb-0 text-white">
-                  Jeevansathi Marriage
-                </h5>
-                <small class="text-white-50">Direct Online Payment &bull; Instant VIP Upgrade</small>
-              </div>
-            </div>
-            <button type="button" class="btn-close btn-close-white" (click)="closeCheckout()"></button>
-          </div>
-
-          <div class="modal-body p-4 bg-light">
-            
-            <!-- Success Screen -->
-            @if (paymentSuccess()) {
-              <div class="text-center py-4 animate-scale-up">
-                <div class="success-icon-wrap mx-auto mb-3 bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center">
-                  <i class="bi bi-check-circle-fill display-4"></i>
-                </div>
-                <h4 class="fw-bold font-serif text-dark mb-1">🎉 Badhaai Ho! Payment Successful</h4>
-                <p class="text-muted small mb-3">Your membership package has been activated with auspicious blessings!</p>
-                
-                <div class="card border-0 shadow-sm rounded-3 p-3 bg-white mx-auto text-start mb-4" style="max-width: 480px;">
-                  <div class="d-flex justify-content-between py-1 border-bottom small">
-                    <span class="text-muted">Plan Activated:</span>
-                    <strong class="text-maroon">{{ paymentSuccess().plan_name }}</strong>
-                  </div>
-                  <div class="d-flex justify-content-between py-1 border-bottom small">
-                    <span class="text-muted">Total Paid:</span>
-                    <strong>₹{{ paymentSuccess().amount_paid | number }}</strong>
-                  </div>
-                  <div class="d-flex justify-content-between py-1 border-bottom small">
-                    <span class="text-muted">Contacts Unlocked:</span>
-                    <strong class="text-success">{{ paymentSuccess().contacts_added }} Verified Contacts</strong>
-                  </div>
-                  <div class="d-flex justify-content-between py-1 border-bottom small">
-                    <span class="text-muted">Invoice No:</span>
-                    <span class="font-monospace text-secondary">{{ paymentSuccess().invoice_number }}</span>
-                  </div>
-                  <div class="d-flex justify-content-between py-1 small">
-                    <span class="text-muted">Transaction ID:</span>
-                    <span class="font-monospace text-secondary">{{ paymentSuccess().payment_id }}</span>
-                  </div>
-                </div>
-
-                <div class="d-flex flex-wrap justify-content-center gap-2">
-                  <button (click)="goToDashboard()" class="btn btn-royal-gold px-4 py-2 fw-bold shadow-sm">
-                    <i class="bi bi-speedometer2 me-1"></i> Go to Dashboard &amp; View Plan &rarr;
-                  </button>
-                  <button (click)="closeCheckout()" class="btn btn-outline-secondary px-3 py-2">
-                    Close
-                  </button>
-                </div>
-              </div>
-            } @else {
-
-              <div class="row g-4">
-                
-                <!-- Left Column: Plan Summary & Pricing Breakdown -->
-                <div class="col-md-5">
-                  <div class="card border-0 shadow-sm rounded-3 p-3 bg-white h-100">
-                    <span class="badge bg-gold text-dark align-self-start mb-2 px-2 py-1">SELECTED PLAN</span>
-                    <h5 class="fw-bold font-serif text-maroon mb-1">{{ selectedPlan()?.name }}</h5>
-                    <div class="text-muted small mb-3">{{ selectedPlan()?.tokensBadge }}</div>
-
-                    <div class="bg-light p-3 rounded-3 mb-3">
-                      <div class="d-flex justify-content-between small mb-1">
-                        <span class="text-muted">Plan Base Fee:</span>
-                        <span>₹{{ selectedPlan()?.price_inr | number }}</span>
-                      </div>
-                      <div class="d-flex justify-content-between small mb-2">
-                        <span class="text-muted">GST (18%):</span>
-                        <span>₹{{ (serverOrder?.gst_amount_inr || ((selectedPlan()?.price_inr || 0) * 0.18)) | number:'1.0-0' }}</span>
-                      </div>
-                      <hr class="my-1">
-                      <div class="d-flex justify-content-between fw-bold fs-5 text-dark">
-                        <span>Total Payable:</span>
-                        <span class="text-maroon font-serif">₹{{ (serverOrder?.total_paid_inr || ((selectedPlan()?.price_inr || 0) * 1.18)) | number:'1.0-0' }}</span>
-                      </div>
-                    </div>
-
-                    <div class="small text-secondary mb-3">
-                      <div class="d-flex align-items-center gap-2 mb-1">
-                        <i class="bi bi-telephone-fill text-gold"></i>
-                        <span><strong>{{ selectedPlan()?.contact_views }}</strong> Direct Contact Unlocks</span>
-                      </div>
-                      <div class="d-flex align-items-center gap-2 mb-1">
-                        <i class="bi bi-calendar-check-fill text-gold"></i>
-                        <span>Validity: <strong>{{ selectedPlan()?.period }}</strong></span>
-                      </div>
-                      <div class="d-flex align-items-center gap-2">
-                        <i class="bi bi-patch-check-fill text-gold"></i>
-                        <span>Full Ashtakoot Kundli Milan</span>
-                      </div>
-                    </div>
-
-                    <div class="mt-auto p-2 bg-warning-subtle text-dark rounded-2 small text-center">
-                      <i class="bi bi-shield-fill-check text-success me-1"></i> Guaranteed 100% Secure Checkout
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Right Column: Candidate Info & Payment Methods -->
-                <div class="col-md-7">
-                  <div class="card border-0 shadow-sm rounded-3 p-3 bg-white h-100">
-                    
-                    <!-- Candidate Details & Instant Account Registration -->
-                    <div class="d-flex align-items-center justify-content-between mb-2">
-                      <h6 class="fw-bold text-dark mb-0">
-                        <i class="bi bi-person-circle text-gold me-1"></i> Candidate Registration Details
-                      </h6>
-                      <span class="badge bg-gold text-dark font-size-xs">Instant Account Setup</span>
-                    </div>
-                    <p class="text-muted small mb-3">Provide candidate name, mobile, email and password for immediate account setup &amp; VIP activation.</p>
-
-                    <div class="row g-2 mb-3">
-                      <div class="col-sm-6">
-                        <label class="form-label font-size-xs text-muted mb-0 fw-semibold">Candidate Full Name *</label>
-                        <input type="text" class="form-control form-control-sm" [(ngModel)]="customerName" placeholder="Full Name">
-                      </div>
-                      <div class="col-sm-6">
-                        <label class="form-label font-size-xs text-muted mb-0 fw-semibold">Mobile Number (WhatsApp) *</label>
-                        <input type="tel" class="form-control form-control-sm" [(ngModel)]="customerMobile" placeholder="10-digit Mobile">
-                      </div>
-                      <div class="col-sm-6">
-                        <label class="form-label font-size-xs text-muted mb-0 fw-semibold">Email Address *</label>
-                        <input type="email" class="form-control form-control-sm" [(ngModel)]="customerEmail" placeholder="name@example.com">
-                      </div>
-                      <div class="col-sm-6">
-                        <label class="form-label font-size-xs text-muted mb-0 fw-semibold">Account Password *</label>
-                        <input type="password" class="form-control form-control-sm" [(ngModel)]="customerPassword" placeholder="Create Password">
-                      </div>
-                    </div>
-
-                    <!-- Direct Razorpay Online Gateway Box (No QR Code) -->
-                    <div class="p-3 border rounded-3 bg-white text-center shadow-sm">
-                      <div class="mb-3">
-                        <div class="d-inline-flex p-3 rounded-circle bg-danger-subtle text-maroon mb-2">
-                          <i class="bi bi-shield-lock-fill fs-3 text-maroon"></i>
-                        </div>
-                        <h6 class="fw-bold mb-1 text-dark">Razorpay Official Online Gateway</h6>
-                        <p class="text-muted small mb-2">Pay via UPI (GPay/PhonePe/Paytm), Cards &amp; NetBanking (All Indian Banks)</p>
-                        <div class="d-flex justify-content-center gap-2 mb-2">
-                          <span class="badge bg-success-subtle text-success small">
-                            <i class="bi bi-shield-check me-1"></i> 256-Bit SSL Encrypted
-                          </span>
-                          <span class="badge bg-secondary-subtle text-dark small">
-                            <i class="bi bi-patch-check-fill text-primary me-1"></i> Razorpay Test Mode
-                          </span>
-                        </div>
-                      </div>
-
-                      <button type="button" class="btn btn-maroon w-100 py-2.5 shadow fw-bold" [disabled]="isProcessing()" (click)="payWithRazorpay()">
-                        @if (isProcessing()) {
-                          <span class="spinner-border spinner-border-sm me-1"></span> Connecting Gateway...
-                        } @else {
-                          <i class="bi bi-lock-fill me-1"></i> Pay ₹{{ (serverOrder?.total_paid_inr || ((selectedPlan()?.price_inr || 0) * 1.18)) | number:'1.0-0' }} with Razorpay
-                        }
-                      </button>
-
-                      <div class="mt-3 pt-2 border-top text-center">
-                        <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="isProcessing()" (click)="verifyPayment('SIMULATED_TEST')">
-                          <i class="bi bi-check2-circle text-success me-1"></i> Quick Test Payment (Instant Demo Activation)
-                        </button>
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-
-              </div>
-
-            }
-
-          </div>
-
-          <div class="modal-footer py-2 px-4 bg-white border-top">
-            <button type="button" class="btn btn-sm btn-outline-secondary" (click)="closeCheckout()">
-              {{ paymentSuccess() ? 'Close' : 'Cancel' }}
-            </button>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  }
 </section>

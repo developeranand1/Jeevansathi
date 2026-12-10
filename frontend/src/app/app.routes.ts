@@ -10,9 +10,12 @@ import { FaqComponent } from './pages/faq/faq.component';
 import { DisclaimerComponent } from './pages/disclaimer/disclaimer.component';
 import { TermsComponent } from './pages/terms/terms.component';
 import { SafetyComponent } from './pages/safety/safety.component';
+import { PlanDetailsComponent } from './pages/plan-details/plan-details.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent, title: 'Jeevansathi Marriage - Leading Indian Matrimonial Service' },
+  { path: 'plan-details', redirectTo: 'plan-details/CLASSIC_GOLD', pathMatch: 'full' },
+  { path: 'plan-details/:code', component: PlanDetailsComponent, title: 'Membership Plan Details & UPI Payment | Jeevansathi Marriage' },
   { path: 'login', component: LoginComponent, title: 'Login | Jeevansathi Marriage' },
   { path: 'register', component: RegisterComponent, title: 'Free Matrimonial Registration | Jeevansathi Marriage' },
   { path: 'dashboard', component: UserDashboardComponent, title: 'My Matrimonial Dashboard | Jeevansathi Marriage' },

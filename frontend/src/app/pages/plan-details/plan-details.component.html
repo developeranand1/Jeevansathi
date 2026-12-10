@@ -1,0 +1,298 @@
+<div class="page-wrapper bg-sand min-vh-100">
+  <!-- Royal Page Banner -->
+  <section class="page-header-royal py-4 text-center text-white position-relative">
+    <div class="container px-3">
+      <div class="tagline-pill-banner shadow-sm mb-2 d-inline-block">
+        <span class="hindi-tagline mb-0">हम रिश्ता नहीं परिवार बनाते हैं।</span>
+      </div>
+      <h1 class="display-6 fw-bold font-serif mb-1 text-white">
+        {{ selectedPlan().name }} &bull; Plan Details &amp; Payment
+      </h1>
+      <p class="text-white-50 max-w-700 mx-auto small mb-2">
+        Zero hidden charges, Zero GST. Scan UPI QR, submit details, and auto-send confirmation directly to WhatsApp.
+      </p>
+      <nav aria-label="breadcrumb" class="d-inline-block">
+        <ol class="breadcrumb justify-content-center mb-0 small">
+          <li class="breadcrumb-item">
+            <a routerLink="/" class="text-warning text-decoration-none">
+              <i class="bi bi-house-door-fill me-1"></i>Home
+            </a>
+          </li>
+          <li class="breadcrumb-item">
+            <a routerLink="/" fragment="pricing" class="text-warning text-decoration-none">Membership Plans</a>
+          </li>
+          <li class="breadcrumb-item active text-white-50" aria-current="page">{{ selectedPlan().name }}</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <div class="container py-4 px-2 px-md-3" style="max-width: 1180px;">
+    <!-- Back + Plan Switcher Bar -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <a routerLink="/" fragment="pricing" class="btn btn-sm btn-royal-outline text-decoration-none">
+        <i class="bi bi-arrow-left"></i> All Plans
+      </a>
+
+      <div class="d-flex overflow-x-auto gap-1 pb-1 plan-tabs-scroll">
+        @for (p of allPlans; track p.code) {
+          <button
+            type="button"
+            class="btn btn-sm rounded-pill fw-semibold plan-switch-pill"
+            [class.active-plan-pill]="p.code === selectedPlan().code"
+            (click)="selectPlanTab(p)"
+          >
+            {{ p.name.replace(' Plan', '') }} ({{ p.price }})
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Confirmation Screen After Submitting -->
+    @if (paymentSuccess()) {
+      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white text-center mx-auto my-3" style="max-width: 620px;">
+        <div class="success-icon-wrap mx-auto mb-3 bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center">
+          <i class="bi bi-check-circle-fill display-4"></i>
+        </div>
+        <h3 class="fw-bold font-serif text-dark mb-1">🎉 Badhaai Ho! Plan Details Submitted</h3>
+        <p class="text-muted small mb-3">
+          Aapke plan aur UPI payment ki details WhatsApp (+91 {{ supportPhone }}) aur account mein update ho gayi hain.
+        </p>
+
+        <div class="p-3 rounded-3 bg-light border text-start mb-4">
+          <div class="d-flex justify-content-between py-1 border-bottom small">
+            <span class="text-muted">Plan Selected:</span>
+            <strong class="text-maroon">{{ paymentSuccess().plan_name }}</strong>
+          </div>
+          <div class="d-flex justify-content-between py-1 border-bottom small">
+            <span class="text-muted">Plan Amount (No GST):</span>
+            <strong>₹{{ paymentSuccess().amount_paid | number }}</strong>
+          </div>
+          <div class="d-flex justify-content-between py-1 border-bottom small">
+            <span class="text-muted">Contacts Unlocked:</span>
+            <strong class="text-success">{{ paymentSuccess().contacts_added }} Verified Numbers</strong>
+          </div>
+          <div class="d-flex justify-content-between py-1 border-bottom small">
+            <span class="text-muted">Invoice No:</span>
+            <span class="font-monospace text-secondary">{{ paymentSuccess().invoice_number }}</span>
+          </div>
+          <div class="d-flex justify-content-between py-1 small">
+            <span class="text-muted">UPI UTR / Ref ID:</span>
+            <span class="font-monospace text-dark fw-semibold">{{ paymentSuccess().payment_id }}</span>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <a [href]="getWhatsAppAutoUrl(paymentSuccess().payment_id)" target="_blank" class="btn btn-success fw-bold text-decoration-none">
+            <i class="bi bi-whatsapp"></i> Send on WhatsApp (+91 {{ supportPhone }})
+          </a>
+          <a routerLink="/dashboard" class="btn btn-royal-gold fw-bold text-decoration-none">
+            <i class="bi bi-speedometer2"></i> Go to Dashboard
+          </a>
+        </div>
+      </div>
+    } @else {
+      <!-- Full Detail + Payment Layout -->
+      <div class="row g-3 g-lg-4 align-items-stretch">
+        <!-- LEFT COLUMN: Complete Plan Details (No GST) -->
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white h-100 d-flex flex-column">
+            <div class="plan-detail-header p-3 p-md-4 text-white">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-gold text-dark fw-bold px-2 py-1">SELECTED MEMBERSHIP</span>
+                @if (selectedPlan().isPopular) {
+                  <span class="badge bg-warning text-dark fw-bold px-2 py-1">
+                    <i class="bi bi-star-fill"></i> MOST POPULAR
+                  </span>
+                }
+              </div>
+              <h2 class="font-serif fw-bold text-white mb-1 fs-3">{{ selectedPlan().name }}</h2>
+              <div class="text-warning small fw-semibold">{{ selectedPlan().tokensBadge }}</div>
+
+              <div class="mt-3 pt-3 border-top border-warning border-opacity-25 d-flex align-items-baseline justify-content-between">
+                <div>
+                  <div class="text-white-50 small">Total Amount (No GST):</div>
+                  <div class="display-6 fw-bold text-white font-serif mb-0">
+                    ₹{{ getPlanAmount() | number:'1.0-0' }}
+                  </div>
+                </div>
+                <span class="badge bg-success text-white px-2 py-1">No Extra Fee</span>
+              </div>
+            </div>
+
+            <div class="p-3 p-md-4 flex-grow-1 d-flex flex-column">
+              <!-- Key Highlights -->
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <div class="p-2 rounded-3 bg-light border text-center h-100">
+                    <i class="bi bi-telephone-fill text-maroon fs-5 d-block mb-1"></i>
+                    <div class="fw-bold text-dark small">{{ selectedPlan().contact_views }} Contacts</div>
+                    <div class="text-muted" style="font-size: 0.72rem;">Direct Phone &amp; WA</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="p-2 rounded-3 bg-light border text-center h-100">
+                    <i class="bi bi-calendar-check-fill text-maroon fs-5 d-block mb-1"></i>
+                    <div class="fw-bold text-dark small">{{ selectedPlan().period }}</div>
+                    <div class="text-muted" style="font-size: 0.72rem;">Plan Validity</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Plan Benefits -->
+              <h6 class="fw-bold font-serif text-maroon mb-2">What's Included in {{ selectedPlan().name }}:</h6>
+              <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary mb-3 flex-grow-1">
+                @for (feat of selectedPlan().features; track feat) {
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill text-success mt-1 flex-shrink-0"></i>
+                    <span>{{ feat }}</span>
+                  </li>
+                }
+                <li class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check-circle-fill text-success mt-1 flex-shrink-0"></i>
+                  <span>Full 36-Guna Ashtakoot Kundli Milan Report</span>
+                </li>
+              </ul>
+
+              <!-- Price Summary (NO GST) -->
+              <div class="p-3 rounded-3 bg-light border mb-3">
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="text-muted">Plan Fee:</span>
+                  <span class="fw-semibold text-dark">₹{{ getPlanAmount() | number:'1.0-0' }}</span>
+                </div>
+                <div class="d-flex justify-content-between small mb-2">
+                  <span class="text-muted">GST / Extra Tax:</span>
+                  <span class="text-success fw-semibold">₹0 (Nil)</span>
+                </div>
+                <hr class="my-1">
+                <div class="d-flex justify-content-between fw-bold fs-5 text-dark">
+                  <span>Final Payable:</span>
+                  <span class="text-maroon font-serif">₹{{ getPlanAmount() | number:'1.0-0' }}</span>
+                </div>
+              </div>
+
+              <!-- Office & Helpline Strip -->
+              <div class="p-2 rounded-3 bg-warning-subtle border border-warning border-opacity-50 small text-dark">
+                <div class="fw-semibold mb-1">
+                  <i class="bi bi-headset text-maroon me-1"></i> Support Helpline:
+                  <a href="tel:+918318040281" class="text-maroon fw-bold text-decoration-none">+91 8318040281</a>
+                </div>
+                <div class="text-muted" style="font-size: 0.74rem;">
+                  <i class="bi bi-geo-alt-fill text-maroon me-1"></i>
+                  R94Q+867, G3/58, Rail Vihar Colony Phase 1, Chargawa, Gorakhpur, UP
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Candidate Form + UPI QR Scanner + Auto WhatsApp -->
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white h-100">
+            <!-- Step 1: Candidate Info -->
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h5 class="fw-bold font-serif text-maroon mb-0">
+                <i class="bi bi-person-circle text-warning me-1"></i> 1. Candidate Details
+              </h5>
+              <span class="badge bg-gold text-dark px-2 py-1" style="font-size: 0.72rem;">Instant Activation</span>
+            </div>
+            <p class="text-muted small mb-3">
+              Apna naam, WhatsApp number aur email bharein taaki plan aur payment details auto-send ho sakein.
+            </p>
+
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label font-size-xs text-muted mb-1 fw-semibold">Full Name *</label>
+                <input type="text" class="form-control form-control-sm" [(ngModel)]="customerName" placeholder="e.g. Rahul Sharma">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label font-size-xs text-muted mb-1 fw-semibold">Mobile / WhatsApp Number *</label>
+                <input type="tel" class="form-control form-control-sm" [(ngModel)]="customerMobile" placeholder="10-digit Mobile">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label font-size-xs text-muted mb-1 fw-semibold">Email Address *</label>
+                <input type="email" class="form-control form-control-sm" [(ngModel)]="customerEmail" placeholder="name@example.com">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label font-size-xs text-muted mb-1 fw-semibold">Account Password (Optional)</label>
+                <input type="password" class="form-control form-control-sm" [(ngModel)]="customerPassword" placeholder="Create Password">
+              </div>
+            </div>
+
+            <!-- Step 2: UPI QR Scanner -->
+            <div class="p-3 rounded-4 bg-light border text-center mb-3">
+              <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-1">
+                <span class="badge bg-maroon text-white px-2 py-1" style="font-size: 0.74rem;">
+                  <i class="bi bi-qr-code-scan me-1"></i> 2. SCAN QR &amp; PAY VIA UPI
+                </span>
+                <span class="fw-bold text-maroon fs-6">₹{{ getPlanAmount() | number:'1.0-0' }}</span>
+              </div>
+
+              <div class="qr-box-frame mx-auto my-2 p-2 bg-white rounded-4 shadow-sm d-inline-block">
+                <img
+                  src="upi-scanner.jpg"
+                  alt="Scan UPI QR Code - Ranveer thakur (thakurranveer344-1@okaxis)"
+                  class="img-fluid rounded-3 detail-qr-img"
+                />
+              </div>
+
+              <div class="fw-bold text-dark small mt-1">{{ upiName }}</div>
+              <div class="d-flex align-items-center justify-content-center gap-2 mt-1 mb-2 flex-wrap">
+                <code class="px-2 py-1 rounded bg-white border text-maroon fw-semibold" style="font-size: 0.8rem;">{{ upiId }}</code>
+                <button type="button" class="btn btn-sm btn-outline-dark" (click)="copyUpiId()">
+                  <i class="bi bi-clipboard"></i> Copy UPI ID
+                </button>
+                <a [href]="getUpiDeepLink()" class="btn btn-sm btn-success text-decoration-none">
+                  <i class="bi bi-phone"></i> Pay in UPI App
+                </a>
+              </div>
+            </div>
+
+            <!-- Step 3: UTR Reference + Auto WhatsApp Send -->
+            <div class="p-3 rounded-4 border bg-white">
+              <h6 class="fw-bold text-dark small mb-2">
+                <i class="bi bi-whatsapp text-success me-1"></i> 3. Confirm Payment &amp; Auto-Send Details on WhatsApp
+              </h6>
+
+              <label class="form-label font-size-xs text-muted fw-semibold mb-1">
+                UPI Transaction / 12-Digit UTR Number *
+              </label>
+              <div class="input-group input-group-sm mb-3">
+                <span class="input-group-text bg-light"><i class="bi bi-receipt text-maroon"></i></span>
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="utrNumber"
+                  placeholder="Enter 12-digit UTR / Ref ID after payment"
+                />
+              </div>
+
+              <div class="d-flex flex-column gap-2">
+                <button
+                  type="button"
+                  class="btn btn-maroon w-100 py-2 fw-bold shadow-sm"
+                  [disabled]="isProcessing()"
+                  (click)="confirmAndAutoSendWhatsApp()"
+                >
+                  @if (isProcessing()) {
+                    <span class="spinner-border spinner-border-sm"></span> Processing...
+                  } @else {
+                    <i class="bi bi-whatsapp"></i> Confirm Payment (₹{{ getPlanAmount() | number:'1.0-0' }}) &amp; Auto-Send Details
+                  }
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-outline-success w-100 py-2 fw-semibold"
+                  (click)="sendDetailsToWhatsAppOnly()"
+                >
+                  <i class="bi bi-send-fill"></i> Direct Send Plan &amp; Details on WhatsApp (+91 {{ supportPhone }})
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

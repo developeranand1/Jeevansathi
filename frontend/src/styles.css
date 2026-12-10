@@ -415,3 +415,78 @@ p, span, a, button, input, select, textarea {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--royal-maroon);
 }
+
+/* ==========================================================================
+   PHONE VIEW & COMPACT BUTTON / ICON RESPONSIVE POLISH
+   ========================================================================== */
+
+.btn:not(.step-item):not(.btn-link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.btn.w-100 {
+  white-space: normal;
+  text-align: center;
+}
+
+.step-item.btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.btn-sm {
+  font-size: 0.78rem !important;
+  padding: 0.34rem 0.75rem !important;
+}
+
+.btn i,
+.btn .bi {
+  font-size: 0.95em;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767.98px) {
+  .container,
+  .container-fluid {
+    padding-left: 0.85rem !important;
+    padding-right: 0.85rem !important;
+  }
+
+  .display-5,
+  .display-6 {
+    font-size: 1.45rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .btn:not(.step-item):not(.btn-link),
+  .btn-royal-primary,
+  .btn-royal-gold,
+  .btn-royal-outline,
+  .btn-royal-light {
+    font-size: 0.78rem !important;
+    padding: 0.4rem 0.8rem !important;
+  }
+
+  .btn-sm {
+    font-size: 0.72rem !important;
+    padding: 0.3rem 0.65rem !important;
+  }
+
+  .toast-royal-container {
+    bottom: 1rem;
+    right: 0.85rem;
+    left: 0.85rem;
+  }
+
+  .toast-royal {
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+  }
+}
