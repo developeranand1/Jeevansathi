@@ -1,0 +1,72 @@
+.bg-sand {
+  background-color: var(--bg-sand, #faf7f2);
+}
+
+.page-header-royal {
+  background: linear-gradient(135deg, #43040a 0%, #5d0813 55%, #2f0205 100%);
+  border-bottom: 3px solid var(--sacred-gold, #d4af37);
+}
+
+.tagline-pill-banner {
+  background: #ffea00;
+  color: #1a1a1a;
+  padding: 5px 22px;
+  border-radius: 9999px;
+  border: 2.5px solid #1a1a1a;
+}
+
+.hindi-tagline {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(0.95rem, 2vw, 1.25rem);
+  color: #000000;
+}
+
+.gateway-qr-header {
+  background: linear-gradient(135deg, #4f0611 0%, #7a0c1e 65%, #3b040c 100%);
+}
+
+.bg-gold {
+  background-color: #ffd700 !important;
+}
+
+.text-maroon {
+  color: #7a0c1e !important;
+}
+
+.btn-maroon {
+  background: linear-gradient(135deg, #7a0c1e 0%, #500713 100%);
+  color: #ffffff !important;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.btn-maroon:hover {
+  background: linear-gradient(135deg, #9b1b32 0%, #7a0c1e 100%);
+  color: #ffffff !important;
+}
+
+.qr-card-frame {
+  border: 1.5px solid #e2d5c3;
+}
+
+.gateway-qr-img {
+  max-width: 260px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.success-icon-wrap {
+  width: 76px;
+  height: 76px;
+}
+
+.font-size-xs {
+  font-size: 0.78rem;
+}
+
+@media (max-width: 575.98px) {
+  .gateway-qr-img {
+    max-width: 215px;
+  }
+}
